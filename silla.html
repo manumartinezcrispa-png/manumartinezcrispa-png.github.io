@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silla Estribo · Manuel Martínez Crespo</title>
+<style>
+/* VOICE  mueble con oficio: talabartería y caño curvado, sobrio y cálido
+   IDEA   el estribo: un arco de acero del que cuelga el apoyo, convertido en pata
+   PICTURE la silla en estudio claro a todo el ancho; un selector de vistas que gira la silla; medidas que cuentan solas
+   COLOUR hueso #EDE6DC, cuero suela #B4672F, acero, carbón #1E1B18 (los del video)
+   TYPE   Inter extendido y negro para títulos, Syne itálica para el texto, como el video
+   LAYOUT bandas a todo el ancho que alternan estudio claro y oscuro; en celular una columna */
+:root{color-scheme:light dark;--bg:light-dark(#EDE6DC,#16130f);--card:light-dark(#F6F1EA,#1f1b17);--ink:light-dark(#1E1B18,#f0ebe4);--soft:light-dark(#615a52,#b9b0a5);--hair:light-dark(#d9cfc2,#332d27);--line:light-dark(#1E1B18,#e9e3db);--leather:#B4672F;--leathert:light-dark(#9a5524,#e0995e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+figure{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,6vw,100px)}
+.serif{font-family:Syne,Georgia,serif;font-style:italic}
+.kick{font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--leathert);margin-bottom:12px}
+h2{margin:0 0 16px;font-weight:900;font-stretch:118%;font-size:clamp(32px,4.4vw,58px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.bar{width:44px;height:3px;background:var(--leather);margin:18px 0}
+.lead{font-family:Syne,Georgia,serif;font-style:italic;font-size:clamp(19px,1.9vw,23px);line-height:1.5;max-width:30em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:12px}
+nav a{text-decoration:none;font-weight:500;padding-block:10px;display:inline-block}
+nav a:hover{color:var(--leathert)}
+nav b{font-weight:800;font-stretch:110%;letter-spacing:-.02em;font-size:18px}
+.hero{position:relative;background:#d9d2c8;overflow:hidden}
+.hero img{width:100%;height:clamp(440px,52vw,760px);object-fit:cover;object-position:62% 50%;transform:translateX(18%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+.hero .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-inline:max(5vw,16px);max-width:1280px;margin:0 auto;color:#1E1B18}
+.hero h1{margin:0;font-weight:800;font-size:clamp(40px,6.2vw,92px);line-height:.9;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--leather);margin-left:.06em}
+.hero .sub{font-family:Syne,Georgia,serif;font-style:italic;font-size:clamp(17px,1.7vw,21px);max-width:22em;margin-top:20px;border-top:2px solid #1E1B18;padding-top:14px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;border-bottom:1.5px solid var(--line)}
+.meta div{padding:16px 0;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.meta span{color:var(--soft)}
+.dark{background:#1E1B18;color:#efe9e1}
+.dark h2{color:#fff}
+.dark .lead{color:#d3cabf}
+.vid{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:26px}
+.vid video{width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.two img{border-radius:6px}
+.viewer{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#E3DCD2}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.viewer img.on{opacity:1}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.views button{appearance:none;border:1.5px solid var(--line);background:transparent;color:inherit;font:600 15px Inter,sans-serif;padding:9px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.views button:focus-visible{outline:3px solid var(--leather);outline-offset:2px}
+.views .auto{margin-left:auto;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.dets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin-top:28px}
+.dets figure{background:var(--card);border-radius:6px;overflow:hidden}
+.dets .ph{overflow:hidden;aspect-ratio:1}
+.dets img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dets figure:hover img{transform:scale(1.08)}
+.dets figcaption{padding:18px 20px 22px}
+.dets h3{margin:0 0 8px;font-weight:900;font-stretch:115%;font-size:22px;line-height:1.05;text-transform:uppercase}
+.dets p{font-family:Syne,Georgia,serif;font-style:italic;color:var(--soft)}
+.dets .n{display:block;font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--leathert);margin-bottom:8px}
+.measures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ms{list-style:none;margin:0;padding:0}
+.ms li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid rgba(239,233,225,.16)}
+.ms b{font-weight:900;font-stretch:115%;font-size:clamp(40px,4.6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.ms b small{font-size:.28em;font-weight:500;margin-left:4px;color:#b9b0a5}
+.ms span{font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#cfc6ba}
+.mat{display:grid;gap:12px;margin-top:26px}
+.mat>div{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start}
+.mat i{width:14px;height:14px;margin-top:5px}
+.mat small{display:block;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--leather)}
+.mat p{font-family:Syne,Georgia,serif;font-style:italic}
+.dest{position:relative;overflow:hidden;background:#1E1B18;color:#efe9e1}
+.dest img{width:100%;height:clamp(420px,50vw,720px);object-fit:cover;object-position:40% 50%}
+.dest .t{position:absolute;right:max(5vw,16px);bottom:clamp(30px,6vw,80px);max-width:min(460px,80%)}
+.dest .kick{color:#e0995e}
+.dest p{font-family:Syne,Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.3}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.next a{font-weight:900;font-stretch:115%;font-size:clamp(20px,2.6vw,30px);text-decoration:none;text-transform:uppercase}
+.next a:hover{color:var(--leathert)}
+footer{background:#111;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px}
+@media(max-width:860px){.two,.measures{grid-template-columns:minmax(0,1fr)}.dets{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.views .auto{margin-left:0}}
+@media(max-width:600px){.hero{display:flex;flex-direction:column-reverse}.hero img{height:auto;aspect-ratio:4/3;transform:none;-webkit-mask-image:none;mask-image:none;object-position:40% 50%}.hero .t{position:static;padding-top:28px;padding-bottom:8px}.dest .t{position:static;max-width:none;padding:24px 16px 40px}.viewer{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viewer img,.dets img{transition:none}}
+
+/* prototipo real */
+.proto .lead{max-width:40em;color:var(--soft);margin-bottom:26px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.pgrid.det{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(8px,1.2vw,16px)}
+.pgrid button{all:unset;cursor:zoom-in;display:block;position:relative;overflow:hidden;border-radius:4px}
+.pgrid button:focus-visible{outline:2px solid var(--rec,#FF3D2E);outline-offset:3px}
+.pgrid img{width:100%;aspect-ratio:3/4.6;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.pgrid.det img{aspect-ratio:4/5}
+.pgrid button:hover img{transform:scale(1.04)}
+.pgrid figcaption{position:absolute;left:10px;bottom:10px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#eee;padding:4px 8px}
+.tag-real{display:inline-flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#FF3D2E;margin-bottom:10px}
+.tag-real:before{content:"";width:8px;height:8px;border-radius:50%;background:#FF3D2E}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.9)}
+dialog.lb img{max-width:96vw;max-height:88vh;display:block;margin:auto}
+dialog.lb button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid #555;background:#111;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+dialog.lb p{color:#bbb;text-align:center;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+@media(max-width:760px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid>button:first-child{grid-column:1/-1}.pgrid>button:first-child img{aspect-ratio:4/5}.pgrid.det{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid.det>button:first-child{grid-column:auto}.pgrid.det>button:first-child img{aspect-ratio:4/5}}
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<header class="hero">
+  <img src="silla/34_light.jpg" alt="Silla Estribo en vista tres cuartos: estructura de caño de acero curvado y asiento y respaldo de cuero suela">
+  <div class="t">
+    <h1>Silla<i></i><br>Estribo</h1>
+    <p class="sub">Asiento gastronómico: estructura tubular de acero y cuero suela natural.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="meta">
+    <div><span>Materia</span>Diseño Industrial IV · UES21</div>
+    <div><span>Tipo</span>Asiento gastronómico</div>
+    <div><span>Materiales</span>Caño de acero y cuero suela</div>
+    <div><span>Año</span>2026</div>
+  </div>
+</div>
+
+<main>
+<section class="band dark" aria-labelledby="t-vid" style="margin-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <h2 id="t-vid">El video</h2>
+    <p class="lead">Forma, concepto, detalles constructivos, medidas y destino de la silla.</p>
+    <div class="vid"><video src="silla/video.mp4" poster="silla/poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+  </div>
+</section>
+
+
+<section class="band proto" aria-labelledby="t-proto" style="background:var(--card)">
+  <div class="wrap">
+    <p class="tag-real">Producto real</p>
+    <h2 id="t-proto">La silla terminada</h2>
+    <p class="lead">El prototipo fabricado: el arco de caño curvado y el cuero suela cosido y atado con presillas, probado al aire libre.</p>
+    <div class="pgrid">
+      <button type="button" data-cap="En el pasto"><figure style="margin:0"><img src="silla/real-1.jpg" alt="Silla Estribo terminada, de cuerpo entero sobre el pasto" loading="lazy" decoding="async"><figcaption>En el pasto</figcaption></figure></button>
+      <button type="button" data-cap="De frente"><figure style="margin:0"><img src="silla/real-2.jpg" alt="Silla Estribo de frente, con los dos arcos laterales" loading="lazy" decoding="async"><figcaption>De frente</figcaption></figure></button>
+      <button type="button" data-cap="Tres cuartos"><figure style="margin:0"><img src="silla/real-4.jpg" alt="Silla Estribo sobre un deck de madera, vista de tres cuartos" loading="lazy" decoding="async"><figcaption>Tres cuartos</figcaption></figure></button>
+    </div>
+    <div class="pgrid det">
+      <button type="button" data-cap="El arco"><figure style="margin:0"><img src="silla/real-3.jpg" alt="Detalle del arco lateral de caño junto al cuero" loading="lazy" decoding="async"><figcaption>El arco</figcaption></figure></button>
+      <button type="button" data-cap="Costuras"><figure style="margin:0"><img src="silla/real-5.jpg" alt="Costuras del cuero entre respaldo y asiento" loading="lazy" decoding="async"><figcaption>Costuras</figcaption></figure></button>
+      <button type="button" data-cap="Debajo"><figure style="margin:0"><img src="silla/real-6.jpg" alt="Vista de abajo: el cuero atado al caño" loading="lazy" decoding="async"><figcaption>Debajo</figcaption></figure></button>
+      <button type="button" data-cap="El doblez"><figure style="margin:0"><img src="silla/real-7.jpg" alt="El cuero doblado y cosido sobre el caño" loading="lazy" decoding="async"><figcaption>El doblez</figcaption></figure></button>
+      <button type="button" data-cap="Presillas"><figure style="margin:0"><img src="silla/real-8.jpg" alt="Presillas de cuero que sujetan el asiento al caño" loading="lazy" decoding="async"><figcaption>Presillas</figcaption></figure></button>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Foto ampliada"><button type="button" id="lbx">Cerrar ✕</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<script>
+{
+  const d = document.getElementById('lb'), im = document.getElementById('lbi'), c = document.getElementById('lbc');
+  document.querySelectorAll('.pgrid button').forEach(b => b.addEventListener('click', () => {
+    const i = b.querySelector('img'); im.src = i.src; im.alt = i.alt; c.textContent = b.dataset.cap;
+    if (d.showModal) d.showModal(); else window.open(i.src);
+  }));
+  document.getElementById('lbx').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+}
+</script>
+
+<section class="band" aria-labelledby="t-forma">
+  <div class="wrap two">
+    <div>
+      <p class="kick">01 — Forma</p>
+      <h2 id="t-forma">Un arco continuo.</h2>
+      <div class="bar"></div>
+      <p class="lead">Caño de acero de Ø 25,4 mm curvado en una sola pieza, con cuero suela tensado sobre el bastidor.</p>
+      <p class="kick" style="margin-top:44px">02 — Concepto</p>
+      <h2>Estribo</h2>
+      <div class="bar"></div>
+      <p class="lead">Del arco de acero que pende de la montura y donde el jinete apoya el pie. La curva lateral reinterpreta esa forma como pata y apoyo estructural.</p>
+    </div>
+    <figure><img src="silla/lateral_light.jpg" alt="Silla Estribo de perfil: el arco lateral funciona como pata" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-vistas" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-vistas">Vistas</h2>
+    <div class="viewer" id="viewer">
+      <img class="on" src="silla/34_light.jpg" alt="Vista tres cuartos frontal">
+      <img src="silla/frontal_light.jpg" alt="Vista frontal" loading="lazy">
+      <img src="silla/lateral_light.jpg" alt="Vista lateral" loading="lazy">
+      <img src="silla/posterior_light.jpg" alt="Vista tres cuartos posterior" loading="lazy">
+      <img src="silla/34_dark.jpg" alt="Vista tres cuartos en estudio oscuro" loading="lazy">
+      <img src="silla/contrapicado_dark.jpg" alt="Contrapicado en estudio oscuro" loading="lazy">
+    </div>
+    <div class="views" id="views" role="group" aria-label="Elegir vista">
+      <button type="button" aria-pressed="true">3/4</button>
+      <button type="button" aria-pressed="false">Frontal</button>
+      <button type="button" aria-pressed="false">Lateral</button>
+      <button type="button" aria-pressed="false">Posterior</button>
+      <button type="button" aria-pressed="false">Estudio oscuro</button>
+      <button type="button" aria-pressed="false">Contrapicado</button>
+      <button type="button" class="auto" id="auto" aria-pressed="false">Girar solo</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-det" style="background:var(--card)">
+  <div class="wrap">
+    <h2 id="t-det">Detalles constructivos</h2>
+    <div class="dets">
+      <figure><div class="ph"><img src="silla/detalle_arco.jpg" alt="Detalle del arco estribo de caño curvado" loading="lazy"></div><figcaption><span class="n">03</span><h3>Arco estribo</h3><p>La curva lateral resuelve pata, apoyo y la cita formal del estribo en una sola pieza de caño curvado.</p></figcaption></figure>
+      <figure><div class="ph"><img src="silla/detalle_costura.jpg" alt="Detalle del remate del respaldo con pespunte" loading="lazy"></div><figcaption><span class="n">04</span><h3>Remate del respaldo</h3><p>El cuero se pliega sobre el caño superior y se fija con pespunte talabartero a lo largo del borde.</p></figcaption></figure>
+      <figure><div class="ph"><img src="silla/detalle_presilla.jpg" alt="Detalle del cuero envolviendo el travesaño del asiento" loading="lazy"></div><figcaption><span class="n">05</span><h3>Presilla / travesaño</h3><p>El cuero envuelve el caño y tensa el asiento contra el bastidor, sin tornillería visible.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="t-med">
+  <div class="wrap measures">
+    <div>
+      <p class="kick">06 — Medidas y materiales</p>
+      <h2 id="t-med" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Medidas y materiales</h2>
+      <ul class="ms" id="ms">
+        <li><b data-n="925">925<small>mm</small></b><span>Altura total</span></li>
+        <li><b data-n="433">433<small>mm</small></b><span>Altura de asiento</span></li>
+        <li><b data-n="490">490<small>mm</small></b><span>Ancho total</span></li>
+        <li><b data-n="478">478<small>mm</small></b><span>Profundidad</span></li>
+      </ul>
+      <div class="mat">
+        <div><i style="background:#cfd3d8"></i><div><small>Estructura</small><p>Caño de acero, epoxi platino-metalizado</p></div></div>
+        <div><i style="background:#B4672F"></i><div><small>Asiento y respaldo</small><p>Cuero suela, curtido vegetal natural</p></div></div>
+      </div>
+    </div>
+    <figure><img src="silla/34_dark.jpg" alt="Silla Estribo en estudio oscuro" loading="lazy" style="border-radius:6px"></figure>
+  </div>
+</section>
+
+<section class="dest" aria-labelledby="t-dest">
+  <img src="silla/contrapicado_dark.jpg" alt="Silla Estribo vista desde abajo en estudio oscuro" loading="lazy">
+  <div class="t">
+    <p class="kick">07 — Destino</p>
+    <h2 id="t-dest" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Destino</h2>
+    <p>Pensada para parrillas y restaurantes de carne argentinos: madera, hierro y cuero.</p>
+  </div>
+</section>
+
+<section class="band" aria-label="Otros proyectos">
+  <div class="wrap next">
+    <a href="ladrillo.html">← Del módulo al sistema</a>
+    <a href="index.html#procesos">Todos los proyectos</a>
+    <a href="dobles.html">DOBLÉS →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2026</span></div></footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const imgs = [...document.querySelectorAll('#viewer img')];
+  const btns = [...document.querySelectorAll('#views button:not(.auto)')];
+  const autoBtn = document.getElementById('auto');
+  let cur = 0, timer = null;
+  const show = k => { cur = k; imgs.forEach((im, i) => im.classList.toggle('on', i === k)); btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); };
+  const stopAuto = () => { clearInterval(timer); timer = null; autoBtn.setAttribute('aria-pressed', 'false'); autoBtn.textContent = 'Girar solo'; };
+  const startAuto = () => { timer = setInterval(() => show((cur + 1) % 4), 1600); autoBtn.setAttribute('aria-pressed', 'true'); autoBtn.textContent = 'Detener'; };
+  btns.forEach((b, i) => b.addEventListener('click', () => { stopAuto(); show(i); }));
+  autoBtn.addEventListener('click', () => timer ? stopAuto() : startAuto());
+  if (!reduce) {
+    const vio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { startAuto(); vio.disconnect(); } }, { threshold: .5 });
+    vio.observe(document.getElementById('viewer'));
+  }
+
+  /* medidas que cuentan */
+  const ms = document.getElementById('ms');
+  if (!reduce) {
+    const nums = [...ms.querySelectorAll('b[data-n]')];
+    nums.forEach(b => { b.firstChild.nodeValue = '0'; });
+    const mio = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      mio.disconnect();
+      const t0 = performance.now();
+      const step = now => { const f = Math.min(1, (now - t0) / 1400), e = 1 - (1 - f) ** 3; nums.forEach(b => { b.firstChild.nodeValue = String(Math.round(+b.dataset.n * e)); }); if (f < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, { threshold: .4 });
+    mio.observe(ms);
+  }
+}
+</script>
+</body>
+</html>

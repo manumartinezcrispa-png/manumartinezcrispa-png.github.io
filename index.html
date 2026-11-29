@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Martínez Crespo · Diseño industrial</title>
+<meta name="description" content="Portfolio de Manuel Martínez Crespo, estudiante avanzado de Diseño Industrial en Córdoba. Proyectos ordenados por proceso de fabricación y filmación FPV.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manuel Martínez Crespo · Diseño industrial">
+<meta property="og:description" content="Portfolio de diseño industrial: proyectos ordenados por proceso de fabricación y filmación FPV. Córdoba, Argentina.">
+<meta property="og:image" content="https://manumartinezcrispa-png.github.io/thumb.jpg">
+<meta property="og:url" content="https://manumartinezcrispa-png.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE  directo, de taller, con mirada de cámara
+   IDEA   un visor de cámara sobre objetos fabricados: cada proyecto es un fotograma
+   PICTURE la portada con el saludo detrás de Manuel (máscara); fotogramas grandes con marcas de visor
+   COLOUR negro #090909, hueso #EDECE8, gris #8d8c88, rojo de grabación #FF3D2E
+   TYPE   Syne ancha para títulos, Inter para texto, JetBrains Mono para datos
+   LAYOUT capítulos por proceso; índice fijo arriba; una columna en celular */
+:root{--bg:#090909;--ink:#EDECE8;--soft:#9b9a95;--hair:#262625;--red:#FF3D2E;--card:#121212;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{padding-inline:max(4vw,18px)}
+.red{color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* barra superior */
+.bar{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(4vw,18px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.bar.solid{background:#090909;border-color:var(--hair)}
+.bar a{text-decoration:none}
+.bar nav{display:flex;gap:22px}
+.bar nav a{padding-block:8px}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--red)}
+.rec:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* portada con máscara */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:#000}
+.hero .ph{position:absolute;inset:-6% 0 0;width:100%;height:106%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.hero .cut{z-index:3}
+.hero .name{position:absolute;z-index:2;left:max(3vw,14px);right:0;top:clamp(80px,15vh,180px);margin:0;font-family:Syne;font-weight:800;font-size:clamp(50px,min(13.2vw,22vh),210px);line-height:.8;letter-spacing:-.05em;text-transform:uppercase;will-change:transform}
+.hero .name .l{display:block;overflow:hidden;padding-top:.04em}
+.hero .name .l>span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.hero .name .l:nth-child(2)>span{transition-delay:.08s}.hero .name .l:nth-child(3)>span{transition-delay:.16s}
+.loaded .hero .name .l>span{transform:none}
+.hero .low{position:absolute;z-index:4;right:max(4vw,18px);bottom:clamp(28px,5vh,56px);width:min(420px,calc(100% - 36px));display:flex;flex-direction:column;gap:14px}
+.hero .low p{font-size:17px;line-height:1.55;color:#e2e0da;text-shadow:0 1px 18px rgba(0,0,0,.6)}
+.hero .low .mono{color:#b9b7b1}
+.hero .down{position:absolute;z-index:4;left:max(4vw,18px);bottom:clamp(28px,5vh,56px);text-decoration:none;display:flex;align-items:center;gap:10px}
+.hero .down i{display:inline-block;width:1px;height:42px;background:var(--ink);transform-origin:top;animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* aparición al hacer scroll */
+[data-in]{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+[data-in].in{opacity:1;transform:none}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);padding-block:clamp(90px,12vw,170px)}
+.about h2{font-family:Syne;font-weight:700;font-size:clamp(34px,4.4vw,66px);line-height:1;letter-spacing:-.04em;margin:18px 0 0}
+.about h2 em{font-style:normal;color:var(--red)}
+.about .txt p{color:#cfcdc7;font-size:18px;line-height:1.65;margin-bottom:18px}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:34px}
+.datos div{padding:16px 16px 16px 0;border-bottom:1px solid var(--hair)}
+.datos span{display:block;color:var(--soft);margin-bottom:4px}
+
+/* índice de procesos */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:28px}
+.sec-h h2{font-family:Syne;font-weight:800;font-size:clamp(32px,6.6vw,104px);line-height:.88;letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.sec-h p{color:var(--soft);max-width:30em}
+.pidx{position:sticky;top:62px;z-index:20;background:#090909;border-block:1px solid var(--hair)}
+.pidx ol{list-style:none;margin:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,18px)}
+.pidx ol::-webkit-scrollbar{display:none}
+.pidx li{flex:0 0 auto}
+.pidx a{display:flex;gap:8px;align-items:center;white-space:nowrap;text-decoration:none;padding:14px 22px 14px 0;color:var(--soft);font-weight:500;font-size:15px}
+.pidx a b{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:#5c5b58}
+.pidx a.on{color:var(--ink)}.pidx a.on b{color:var(--red)}
+.pidx a:hover{color:var(--ink)}
+
+/* capítulo de proceso */
+.proc{padding-block:clamp(70px,9vw,130px) 0}
+.proc-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 28px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--hair);margin-bottom:22px}
+.proc-h .n{font-family:"JetBrains Mono",monospace;color:var(--red);font-size:14px;padding-bottom:10px}
+.proc-h h3{font-family:Syne;font-weight:800;font-size:clamp(30px,5.2vw,80px);line-height:.9;letter-spacing:-.045em;margin:0;text-transform:uppercase}
+.proc-h p{color:var(--soft);max-width:26em;text-align:right;padding-bottom:6px}
+
+/* fotograma */
+.frame{position:relative;display:block;text-decoration:none;overflow:hidden;background:#151515;aspect-ratio:16/8.6}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.1,1),opacity .5s}
+.frame video{opacity:0}
+.frame.play video{opacity:1}
+.frame:hover img{transform:scale(1.035)}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),transparent 48%);pointer-events:none}
+.hud{position:absolute;inset:clamp(10px,1.4vw,18px);z-index:2;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.hud:before,.hud:after{content:"";position:absolute;width:26px;height:26px;border:2px solid #fff}
+.hud:before{left:-2px;top:-2px;border-right:0;border-bottom:0}.hud:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.tl{position:absolute;z-index:3;left:clamp(22px,2.6vw,36px);top:clamp(20px,2.4vw,34px);background:rgba(0,0,0,.6);padding:6px 10px;font-size:12px}
+.tl b{color:var(--red);font-weight:500}
+.tr{position:absolute;z-index:3;right:clamp(22px,2.6vw,36px);top:clamp(20px,2.4vw,34px);font-size:12px;color:#ddd;text-shadow:0 1px 8px #000}
+.ttl{position:absolute;z-index:3;left:clamp(22px,2.6vw,36px);right:clamp(22px,2.6vw,36px);bottom:clamp(20px,2.4vw,34px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.ttl h4{margin:0;font-family:Syne;font-weight:800;font-size:clamp(30px,6.2vw,100px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.ttl p{color:#e4e2dc;max-width:22em;font-size:16px;line-height:1.5}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:12px 18px;min-height:44px;font-weight:500;white-space:nowrap;transform:translateY(8px);opacity:0;transition:.4s}
+.frame:hover .go,.frame:focus-visible .go{opacity:1;transform:none}
+.frame:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.8;transition:opacity .4s}
+.strip img:hover{opacity:1}
+.proj+.proj{margin-top:46px}
+.empty{position:relative;aspect-ratio:16/6;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(135deg,#101010 0 14px,#0c0c0c 14px 28px);padding:40px}
+.empty h4{font-family:Syne;font-weight:800;font-size:clamp(30px,5vw,72px);letter-spacing:-.04em;margin:8px 0;text-transform:uppercase}
+.empty p{color:var(--soft);max-width:30em;margin-inline:auto}
+
+/* FPV */
+.fpv{padding-block:clamp(110px,14vw,190px) 0}
+.fpv .scr{position:relative;aspect-ratio:16/8;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#2a2a2a,#080808 70%)}
+.osd{position:absolute;inset:clamp(14px,2vw,26px);z-index:2;font-family:"JetBrains Mono",monospace;font-size:13px;color:#e8e8e8;pointer-events:none}
+.osd span{position:absolute}
+.osd .c{left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.4);border-radius:50%}
+.osd .c:before,.osd .c:after{content:"";position:absolute;background:rgba(255,255,255,.55)}
+.osd .c:before{left:-30px;right:-30px;top:50%;height:1px}.osd .c:after{top:-30px;bottom:-30px;left:50%;width:1px}
+.fpv .msg{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:30px}
+.fpv .msg h3{font-family:Syne;font-weight:800;font-size:clamp(32px,6.4vw,100px);line-height:.88;letter-spacing:-.05em;margin:0;text-transform:uppercase}
+.fpv .msg p{color:var(--soft);margin-top:16px}
+
+/* contacto */
+.contact{padding-block:clamp(120px,15vw,200px) 40px}
+.big{display:block;font-family:Syne;font-weight:800;font-size:clamp(28px,8.2vw,132px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;text-decoration:none;margin:18px 0 50px}
+.big span{color:var(--red);display:inline-block;transition:transform .5s}
+.big:hover span{transform:translateX(.12em)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair)}
+.cgrid div{padding:20px 20px 20px 0;border-bottom:1px solid var(--hair)}
+.cgrid span{display:block;color:var(--soft);margin-bottom:6px}
+.cgrid a{font-size:18px;text-decoration:none;display:inline-block;padding-block:6px}
+.cgrid a:hover{color:var(--red)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);padding-top:60px}
+
+@media(max-width:900px){
+  .about{grid-template-columns:minmax(0,1fr)}
+  .proc-h{grid-template-columns:auto minmax(0,1fr)}
+  .proc-h p{grid-column:1/-1;text-align:left}
+  .frame{aspect-ratio:4/5}
+  .ttl{flex-direction:column;align-items:start}
+  .go{opacity:1;transform:none}
+  .cgrid{grid-template-columns:minmax(0,1fr)}
+  .bar nav{display:none}
+  .fpv .scr{aspect-ratio:4/5}
+  .empty{aspect-ratio:auto;min-height:340px}
+}
+@media(max-width:600px){
+  .hero .ph{inset:auto 0 0;top:auto;height:74%;object-position:46% 50%}
+  .hero .bg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+  .hero .name{top:auto;bottom:45%;font-size:clamp(44px,14vw,62px)}
+  .hero:after{content:"";position:absolute;inset:auto 0 0;height:48%;z-index:3;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);pointer-events:none}
+  .full{display:none}
+  .hero .down{display:none}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .datos{grid-template-columns:minmax(0,1fr)}
+  .tr{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-in]{opacity:1;transform:none;transition:none}
+  .hero .name .l>span{transform:none;transition:none}
+  .rec:before,.hero .down i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a href="#top" class="mono"><span class="full">Manuel </span>Martínez Crespo</a>
+  <nav class="mono" aria-label="Secciones">
+    <a href="#sobre">Presentación</a><a href="#procesos">Procesos</a><a href="#fpv">FPV</a><a href="#contacto">Contacto</a>
+  </nav>
+  <span class="mono rec red">Córdoba, AR</span>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Presentación">
+    <img class="ph bg" id="bg" src="img/manuel-fondo.jpg" alt="" decoding="async">
+    <h1 class="name" id="name"><span class="l"><span>Hola,</span></span><span class="l"><span>soy</span></span><span class="l"><span class="red">Manuel</span></span></h1>
+    <img class="ph cut" id="cut" src="img/manuel-recorte-gris.png" decoding="async" alt="Manuel Martínez Crespo, sonriendo, con campera, frente a montañas">
+    <a class="down mono" href="#sobre"><i></i>Bajá</a>
+    <div class="low">
+      <p>Estudio Diseño Industrial en UES21 y me gusta llevar las ideas al taller. Modelo en SolidWorks y Fusion 360 y fabrico en chapa, caño, láser e impresión 3D.</p>
+      <span class="mono">Córdoba · <span id="clock">Argentina</span></span>
+    </div>
+  </section>
+
+  <section class="wrap about" id="sobre" aria-labelledby="t-sobre">
+    <div data-in>
+      <span class="mono red">01 — Presentación</span>
+      <h2 id="t-sobre">Lo que más me gusta es el momento en que una idea deja de ser un dibujo y se vuelve <em>pieza.</em></h2>
+    </div>
+    <div class="txt" data-in>
+      <p>Estoy en el tramo final de Diseño Industrial en la Universidad Siglo 21. Modelo en SolidWorks y Fusion 360, imprimo, corto en láser, pruebo y vuelvo a ajustar hasta que funcione.</p>
+      <p>Abajo están mis proyectos ordenados por cómo se fabrican: chapa plegada, caño rolado, corte láser, impresión 3D, cerámica cortada a mano y fundición.</p>
+      <p>También trabajé más de dos años en hotelería y gastronomía en Miami, de cara al cliente y en inglés. De ahí me quedó el trabajo en equipo, los ritmos exigentes y la atención al detalle.</p>
+      <div class="datos">
+        <div><span class="mono">Carrera</span>Diseño Industrial, UES21</div>
+        <div><span class="mono">Modelado</span>SolidWorks · Fusion 360</div>
+        <div><span class="mono">Taller</span>Impresión 3D · láser · madera · fundición</div>
+        <div><span class="mono">Idiomas</span>Español · Inglés B2 (Cambridge First)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="procesos" aria-labelledby="t-proc">
+    <div class="wrap sec-h" data-in>
+      <h2 id="t-proc">Proyectos<br>por proceso</h2>
+      <p>Cada proyecto está ordenado por la técnica con la que se fabrica. Pasá el mouse por una foto para ver el video.</p>
+    </div>
+    <nav class="pidx" aria-label="Procesos">
+      <ol>
+        <li><a href="#p-chapa"><b>01</b>Chapa plegada</a></li>
+        <li><a href="#p-cano"><b>02</b>Rolado de caño y cuero</a></li>
+        <li><a href="#p-laser"><b>03</b>Corte láser</a></li>
+        <li><a href="#p-3d"><b>04</b>Impresión 3D</a></li>
+        <li><a href="#p-ceramica"><b>05</b>Cerámica a mano</a></li>
+        <li><a href="#p-fundicion"><b>06</b>Fundición</a></li>
+      </ol>
+    </nav>
+
+    <div class="wrap">
+      <section class="proc" id="p-chapa" aria-labelledby="h-chapa">
+        <div class="proc-h" data-in><span class="n">01</span><h3 id="h-chapa">Chapa plegada</h3><p>Corte láser o plasma y plegadora: una sola chapa, sin soldaduras.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="dobles.html" data-video="dobles/loop.mp4">
+            <img src="web/dobles-foto-living.jpg" alt="Mesa DOBLÉS blanca con una planta, junto a un sillón" loading="lazy" decoding="async" style="object-position:50% 62%">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> DAC 3 · 2025</span><span class="tr mono">Acero 2 mm</span>
+            <div class="ttl"><div><h4>Doblés</h4><p>Una mesa auxiliar de una sola chapa, plegada cuatro veces.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/dobles-detalle_pliegue.jpg" alt="Detalle del pliegue superior" loading="lazy" decoding="async"><img src="web/dobles-desarrollo_chapa.jpg" alt="Desarrollo de la chapa antes de plegar" loading="lazy" decoding="async"><img src="web/dobles-hero_grafito.jpg" alt="DOBLÉS en terminación grafito" loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="proc" id="p-cano" aria-labelledby="h-cano">
+        <div class="proc-h" data-in><span class="n">02</span><h3 id="h-cano">Rolado de caño y cuero</h3><p>Caño de acero curvado en arco y cuero suela cosido y tensado.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="silla.html" data-video="silla/video.mp4">
+            <img src="web/silla-triptico.jpg" alt="Silla Estribo terminada: tres fotos del prototipo de caño y cuero al aire libre" loading="lazy" decoding="async">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Diseño Industrial IV · 2026</span><span class="tr mono">Producto real</span>
+            <div class="ttl"><div><h4>Silla Estribo</h4><p>Una silla para parrillas: un arco de caño, como un estribo, y cuero suela.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/silla-real-5.jpg" alt="Costuras del cuero entre respaldo y asiento" loading="lazy" decoding="async"><img src="web/silla-real-6.jpg" alt="El cuero atado al caño, visto desde abajo" loading="lazy" decoding="async"><img src="web/silla-real-8.jpg" alt="Presillas de cuero sobre el caño" loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="proc" id="p-laser" aria-labelledby="h-laser">
+        <div class="proc-h" data-in><span class="n">03</span><h3 id="h-laser">Corte láser</h3><p>Piezas planas cortadas en láser que encastran entre sí.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="levitia.html" data-video="levitia/video.mp4">
+            <img src="web/levitia-hero.jpg" alt="LEVITIA: esfera de acero suspendida en un marco negro" loading="lazy" decoding="async">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Objeto de escritorio · 2026</span><span class="tr mono">Levitación magnética</span>
+            <div class="ttl"><div><h4>Levitia</h4><p>Un objeto de escritorio donde dos clavos flotan, atraídos por un imán.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/levitia-macro.jpg" alt="Detalle de la esfera y las puntas" loading="lazy" decoding="async"><img src="web/levitia-joint.jpg" alt="Detalle del encastre" loading="lazy" decoding="async"><img src="web/levitia-elementos.jpg" alt="Los elementos del objeto" loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="proc" id="p-3d" aria-labelledby="h-3d">
+        <div class="proc-h" data-in><span class="n">04</span><h3 id="h-3d">Impresión 3D</h3><p>Prototipos funcionales impresos, probados y ajustados.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="nexo.html" data-video="nexo/video.mp4">
+            <img src="web/nexo-foto-1.jpg" alt="Kit NEXO impreso en 3D, abierto con el juego armado" loading="lazy" decoding="async">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Seminario E01 · 2026</span><span class="tr mono">Producto real</span>
+            <div class="ttl"><div><h4>Nexo</h4><p>Un kit de juegos para estimular la memoria de adultos mayores.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/nexo-foto-2.jpg" alt="NEXO cerrado" loading="lazy" decoding="async"><img src="web/nexo-foto-4.jpg" alt="Piezas del kit NEXO" loading="lazy" decoding="async"><img src="web/nexo-foto-6.jpg" alt="Detalle del kit NEXO" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="proj" data-in>
+          <a class="frame" href="tesela.html" data-video="tesela/video.mp4">
+            <img src="web/tesela-heladera_mano.jpg" alt="Una mano saca un condimentero TESELA de la heladera" loading="lazy" decoding="async">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Modelística · 2026</span><span class="tr mono">Pensado para inyección</span>
+            <div class="ttl"><div><h4>Tesela</h4><p>Un condimentero modular y magnético que se pega a la heladera.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/tesela-c1_hero_final.jpg" alt="TESELA en la mesada" loading="lazy" decoding="async"><img src="web/tesela-c3_rack_final.jpg" alt="Varios TESELA formando un rack" loading="lazy" decoding="async" style="object-position:50% 40%"><img src="web/tesela-s02_explosionado.jpg" alt="Explosionada de TESELA" loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="proc" id="p-ceramica" aria-labelledby="h-cer">
+        <div class="proc-h" data-in><span class="n">05</span><h3 id="h-cer">Cerámica a mano</h3><p>Ladrillo cerámico cortado a mano, con vínculos de MDF y PLA, armado en seco.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="ladrillo.html" data-video="ladrillo/video.mp4">
+            <img src="web/ladrillo-escena1.jpg" alt="Pared de ladrillos cortados, armada en seco en una sala" loading="lazy" decoding="async" style="object-position:50% 38%">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Morfología I · 2026</span><span class="tr mono">Cerámica, MDF y PLA</span>
+            <div class="ttl"><div><h4>Del módulo al sistema</h4><p>Un ladrillo de techo, cortado a mano, que se repite hasta volverse pared.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/ladrillo-proc-02-marcado.jpg" alt="Marcado del ladrillo antes del corte" loading="lazy" decoding="async"><img src="web/ladrillo-proc-05-taller.jpg" alt="Ladrillos cortados en el taller" loading="lazy" decoding="async"><img src="web/ladrillo-union.jpg" alt="Unión entre módulos" loading="lazy" decoding="async"></div>
+        </article>
+      </section>
+
+      <section class="proc" id="p-fundicion" aria-labelledby="h-fun">
+        <div class="proc-h" data-in><span class="n">06</span><h3 id="h-fun">Fundición</h3><p>Fundición en tierra y herramientas propias impresas en 3D.</p></div>
+        <article class="proj empty" data-in>
+          <div><span class="mono red">● En proceso · 2026</span><h4>Chispa</h4><p>Un dije fundido en tierra y una base de vacío impresa en 3D con encastre a bayoneta: el comienzo de un kit de fundición propio.</p></div>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap fpv" id="fpv" aria-labelledby="t-fpv">
+    <div class="sec-h" data-in>
+      <h2 id="t-fpv">Filmación<br><span class="red">FPV</span></h2>
+      <p>Además del diseño, filmo con drones FPV: vuelos que pasan cerca, entre objetos y espacios. También hice videos con drone para inmobiliarias.</p>
+    </div>
+    <div class="scr" data-in>
+      <div class="osd" aria-hidden="true">
+        <span class="rec red" style="left:0;top:0">REC</span><span style="right:0;top:0">16.4V · 87%</span>
+        <span style="left:0;bottom:0">ALT 012 m</span><span style="right:0;bottom:0">00:00:00</span>
+        <span class="c"></span>
+      </div>
+      <div class="msg"><div><h3>Vuelos<br>en camino</h3><p class="mono">Próximamente</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contacto" aria-labelledby="t-cont">
+    <span class="mono red" data-in>Contacto</span>
+    <h2 id="t-cont" class="vh">Contacto</h2>
+    <a class="big" href="mailto:manumartinezcrispa@gmail.com" data-in>Trabajemos<br>juntos <span>→</span></a>
+    <div class="cgrid" data-in>
+      <div><span class="mono">Email</span><a href="mailto:manumartinezcrispa@gmail.com">manumartinezcrispa@gmail.com</a></div>
+      <div><span class="mono">WhatsApp</span><a href="https://wa.me/5493512064517">+54 9 351 206 4517</a></div>
+      <div><span class="mono">Ubicación</span><p style="font-size:18px;padding-block:6px">Córdoba, Argentina</p></div>
+    </div>
+    <footer class="mono"><span>Manuel Martínez Crespo · Diseño industrial</span><span>Córdoba, AR</span></footer>
+  </section>
+</main>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+
+  /* reloj */
+  const ck = document.getElementById('clock');
+  const tick = () => { try { ck.textContent = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Cordoba' }).format(new Date()) + ' h'; } catch (e) {} };
+  tick(); setInterval(tick, 30000);
+
+  /* barra y parallax de la portada: las letras suben más rápido que la foto */
+  const bar = document.getElementById('bar'), nm = document.getElementById('name'), bg = document.getElementById('bg'), cut = document.getElementById('cut');
+  let ticking = false, lastY = -1;
+  const onScroll = () => {
+    const y = scrollY;
+    bar.classList.toggle('solid', y > innerHeight * .7);
+    if (!reduce && y < innerHeight * 1.2 && y !== lastY) {
+      lastY = y;
+      nm.style.transform = `translate3d(0,${-y * .55}px,0)`;
+      const k = `translate3d(0,${y * .18}px,0)`;
+      bg.style.transform = k; cut.style.transform = k;
+    }
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* aparición */
+  const els = document.querySelectorAll('[data-in]');
+  if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    els.forEach(e => io.observe(e));
+  }
+
+  /* índice de procesos activo */
+  const links = [...document.querySelectorAll('.pidx a')], ol = document.querySelector('.pidx ol');
+  const io2 = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on && ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: Math.max(0, a.parentElement.offsetLeft - 18), behavior: 'auto' }); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.proc').forEach(s => io2.observe(s));
+
+  /* video al pasar el mouse (en celular, al quedar en pantalla) */
+  const frames = document.querySelectorAll('.frame[data-video]');
+  const start = f => { if (reduce) return; let v = f.querySelector('video'); if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.src = f.dataset.video; f.insertBefore(v, f.querySelector('.hud')); } v.play().then(() => f.classList.add('play')).catch(() => {}); };
+  const stop = f => { const v = f.querySelector('video'); if (v) { v.pause(); f.classList.remove('play'); } };
+  if (matchMedia('(hover: hover)').matches) frames.forEach(f => { f.addEventListener('mouseenter', () => start(f)); f.addEventListener('mouseleave', () => stop(f)); });
+  else {
+    const io3 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { frames.forEach(f => f !== e.target && stop(f)); start(e.target); } else stop(e.target); }), { threshold: .75 });
+    frames.forEach(f => io3.observe(f));
+  }
+}
+</script>
+</body>
+</html>

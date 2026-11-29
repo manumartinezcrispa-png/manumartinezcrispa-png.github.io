@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVITIA · Manuel Martínez Crespo</title>
+<style>
+/* VOICE  objeto de escritorio, calmo, preciso
+   IDEA   el equilibrio: una esfera quieta en el centro de un marco, sostenida por fuerzas invisibles
+   PICTURE el render frontal a todo el ancho con el nombre arriba, como la placa de título del video
+   COLOUR pared #B9A184, papel #EFE7DC, tinta #262421, amarillo del soporte #F7D97A
+   TYPE   Inter (la del video) para títulos, Syne itálica para el lema, Inter para texto
+   LAYOUT bandas a todo el ancho; el armado en tres pasos que se reproduce solo; en celular una columna */
+:root{color-scheme:light dark;--bg:light-dark(#EFE7DC,#151311);--ink:light-dark(#262421,#efe9e1);--soft:light-dark(#5e564d,#b9b0a5);--card:light-dark(#ffffff,#1e1b18);--hair:light-dark(#d8cdbd,#332e29);--line:light-dark(#262421,#e6dfd5);--wall:#B9A184;--yel:#F7D97A;--gold:light-dark(#9a6b12,#e7b85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,96px)}
+h2{margin:0 0 18px;font-family:Inter,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h3{margin:0 0 6px;font-family:Inter,sans-serif;font-weight:600;font-size:19px;line-height:1.25}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;max-width:38em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:12px}
+nav a{text-decoration:none;font-weight:500;padding-block:10px;display:inline-block}
+nav a:hover{color:var(--gold)}
+nav b{font-weight:700;letter-spacing:-.02em;font-size:18px}
+.hero{position:relative;background:#b69f81;overflow:hidden}
+.hero>img{width:100%;height:clamp(360px,50vw,680px);object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 120px);mask-image:linear-gradient(to bottom,transparent 0,#000 120px)}
+.hero .t{text-align:center;padding:clamp(28px,4vw,56px) 16px 0;color:#262421;background:transparent}
+.hero .sym{width:clamp(54px,6vw,84px);height:auto;margin:0 auto 10px}
+.hero h1{margin:0;font-family:Inter,sans-serif;font-weight:700;font-size:clamp(46px,8vw,112px);letter-spacing:.12em;line-height:1;padding-left:.12em}
+.hero .sub{margin-top:10px;font-family:Inter,sans-serif;font-weight:500;font-size:clamp(12px,1.3vw,16px);letter-spacing:.32em}
+.quote{font-family:Syne,Georgia,serif;font-style:italic;font-size:clamp(26px,3.2vw,40px);line-height:1.25;text-align:center;padding-block:clamp(36px,5vw,64px) clamp(20px,3vw,36px)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.meta div{padding:16px 0;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.meta span{color:var(--soft)}
+.dark{background:#262421;color:#efe9e1}
+.dark h2{color:#fff}
+.dark .lead{color:#cfc6b9}
+.vid{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:26px}
+.vid video{width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.pair img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.elem{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.elem img{border-radius:6px}
+.bom{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.bom li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.bom b{font-weight:600}
+.bom small{display:block;color:var(--soft);font-size:15px}
+.bom span{white-space:nowrap;color:var(--soft);font-size:15px;align-self:center}
+.steps{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--wall)}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.screen img.on{opacity:1}
+.slist{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.slist li{border-bottom:1px solid var(--hair)}
+.slist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;width:100%;padding:14px 4px;cursor:pointer;min-height:44px}
+.slist button:focus-visible{outline:3px solid var(--gold)}
+.slist .n{font-family:Inter,sans-serif;font-weight:600;font-size:22px;color:var(--soft)}
+.slist li.on .n{color:var(--gold)}
+.slist b{display:block;font-family:Inter,sans-serif;font-weight:600}
+.slist small{display:block;color:var(--soft);font-size:15px;line-height:1.45}
+.bar{height:3px;background:var(--hair);margin-top:4px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.slist li.on .bar i{animation:fill 3.6s linear forwards}
+.paused .slist li.on .bar i{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.ctl{margin-top:16px}
+.btn{appearance:none;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px Inter,sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec thead th{color:var(--soft);font-weight:500;border-bottom:1.5px solid var(--line)}
+.scroll{overflow-x:auto}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.next a{font-family:Inter,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,30px);text-decoration:none}
+.next a:hover{color:var(--gold)}
+footer{background:#111;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px}
+@media(max-width:860px){.two,.elem,.steps{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.hero>img{height:300px;object-position:50% 50%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen img{transition:none}.slist li.on .bar i{animation:none;width:100%}}
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<header class="hero">
+  <div class="t">
+    <img class="sym" src="levitia/simbolo.png" alt="">
+    <h1>LEVITIA</h1>
+    <p class="sub">LEVITACIÓN MAGNÉTICA</p>
+  </div>
+  <img src="levitia/front.jpg" alt="LEVITIA: marco ovalado negro sobre dos patas, con una esfera de acero apoyada en un soporte amarillo y dos clavos suspendidos a los lados">
+</header>
+
+<div class="wrap">
+  <p class="quote">“Encuentra tu centro. Encuentra el equilibrio.”</p>
+  <div class="meta">
+    <div><span>Tipo</span>Objeto de escritorio</div>
+    <div><span>Autor</span>Manuel Martínez Crespo</div>
+    <div><span>Procesos</span>Corte láser, vinilo e impresión 3D</div>
+    <div><span>Año</span>2026</div>
+  </div>
+</div>
+
+<main>
+<section class="band dark" aria-labelledby="t-video" style="margin-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <h2 id="t-video">El video</h2>
+    <p class="lead">Render del objeto, sus piezas y cómo se arma, en 32 segundos.</p>
+    <div class="vid"><video src="levitia/video.mp4" poster="levitia/video-poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-idea">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-idea">Dos clavos que flotan</h2>
+      <p class="lead">Un imán esférico descansa sobre un soporte impreso, en el centro de un marco. A cada lado, un clavo atado con hilo de nylon queda suspendido en el aire, atraído por el imán sin llegar a tocarlo.</p>
+      <p class="lead" style="margin-top:14px">El resultado es un objeto de escritorio quieto y en tensión, que invita a detenerse y encontrar el equilibrio.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="levitia/macro.jpg" alt="Primer plano de la esfera de acero entre las puntas de los dos clavos" loading="lazy"><figcaption>La esfera y las puntas, sin contacto.</figcaption></figure>
+      <figure><img src="levitia/tee.jpg" alt="Esfera sobre el soporte amarillo impreso en 3D" loading="lazy"><figcaption>El soporte la mantiene centrada.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-elem" style="background:var(--card)">
+  <div class="wrap elem">
+    <figure><img src="levitia/elementos.jpg" alt="Piezas de LEVITIA separadas: marco, dos patas, soporte, esfera, clavos e hilos" loading="lazy"></figure>
+    <div>
+      <h2 id="t-elem">Elementos</h2>
+      <ul class="bom">
+        <li><div><b>Estructura y patas</b><small>MDF corte láser con vinilo negro</small></div><span>12 mm</span></li>
+        <li><div><b>Soporte del imán</b><small>PLA, impresión 3D</small></div><span>1</span></li>
+        <li><div><b>Imán esférico</b><small>Neodimio NdFeB</small></div><span>Ø 24 mm</span></li>
+        <li><div><b>Clavos París</b><small>Atraídos por el imán</small></div><span>2 · 38 × 2,4</span></li>
+        <li><div><b>Hilos de nylon</b><small>Sostienen los clavos tensos</small></div><span>2 · Ø 1 mm</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-arm">
+  <div class="wrap">
+    <h2 id="t-arm">Se arma en tres pasos</h2>
+    <div class="steps" id="steps">
+      <div class="screen" id="screen">
+        <img class="on" src="levitia/step1.jpg" alt="Marco encastrado sobre las dos patas">
+        <img src="levitia/step2.jpg" alt="Esfera colocada sobre el soporte impreso en el centro del marco" loading="lazy">
+        <img src="levitia/step3.jpg" alt="Clavos suspendidos a los lados de la esfera" loading="lazy">
+      </div>
+      <div>
+        <ol class="slist" id="slist">
+          <li class="on"><button type="button"><span class="n">01</span><span><b>Encastre a media madera</b><small>Estructura y patas se unen sin herrajes.</small><span class="bar"><i></i></span></span></button></li>
+          <li><button type="button"><span class="n">02</span><span><b>Imán sobre soporte impreso</b><small>La cavidad semiesférica lo mantiene centrado.</small><span class="bar"><i></i></span></span></button></li>
+          <li><button type="button"><span class="n">03</span><span><b>Calibración de los clavos</b><small>Los clavos quedan suspendidos, atraídos por el imán.</small><span class="bar"><i></i></span></span></button></li>
+        </ol>
+        <div class="ctl"><button class="btn" type="button" id="pause">Pausar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-det" style="background:var(--card)">
+  <div class="wrap two">
+    <figure><img src="levitia/joint.jpg" alt="Detalle del encastre a media madera entre el marco y una pata" loading="lazy" style="border-radius:6px"></figure>
+    <div>
+      <h2 id="t-det">Piezas planas que se vuelven objeto</h2>
+      <p class="lead">El marco y las patas se cortan en láser sobre MDF de 12 mm con vinilo negro, y encastran a media madera. No hay tornillos ni pegamento: tres piezas planas forman la estructura.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-spec">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <h2 id="t-spec">Ficha técnica</h2>
+      <div class="scroll">
+        <table class="spec">
+          <thead><tr><th>Ítem</th><th>Detalle</th></tr></thead>
+          <tbody>
+            <tr><td>Estructura</td><td>MDF 12 mm, corte láser, vinilo negro</td></tr>
+            <tr><td>Unión</td><td>Encastre a media madera, sin herrajes</td></tr>
+            <tr><td>Soporte</td><td>PLA impreso en 3D, cavidad semiesférica</td></tr>
+            <tr><td>Imán</td><td>Esfera de neodimio NdFeB Ø 24 mm</td></tr>
+            <tr><td>Suspensión</td><td>2 clavos París 38 × 2,4 con hilo de nylon Ø 1 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure><img src="levitia/hero.jpg" alt="LEVITIA en vista de tres cuartos sobre una mesa" loading="lazy" style="border-radius:6px"></figure>
+  </div>
+</section>
+
+<section class="band" aria-label="Otros proyectos" style="padding-top:0">
+  <div class="wrap next">
+    <a href="tesela.html">← TESELA</a>
+    <a href="index.html#procesos">Todos los proyectos</a>
+    <a href="ladrillo.html">Del módulo al sistema →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2026</span></div></footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const imgs = [...document.querySelectorAll('#screen img')];
+  const items = [...document.querySelectorAll('#slist li')];
+  const box = document.getElementById('steps');
+  const pauseBtn = document.getElementById('pause');
+  let cur = 0, timer = null, playing = !reduce;
+  const show = k => {
+    cur = k;
+    imgs.forEach((im, i) => im.classList.toggle('on', i === k));
+    items.forEach((li, i) => { li.classList.remove('on'); if (i === k) { void li.offsetWidth; li.classList.add('on'); } });
+  };
+  const run = () => { clearInterval(timer); if (playing) timer = setInterval(() => show((cur + 1) % imgs.length), 3600); };
+  const setPlay = p => { playing = p; box.classList.toggle('paused', !p); pauseBtn.textContent = p ? 'Pausar' : 'Reproducir'; run(); };
+  items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { show(i); setPlay(false); }));
+  pauseBtn.addEventListener('click', () => setPlay(!playing));
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { show(0); setPlay(!reduce); io.disconnect(); } }, { threshold: .4 });
+  setPlay(false); io.observe(box);
+}
+</script>
+</body>
+</html>

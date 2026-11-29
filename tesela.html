@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESELA · Manuel Martínez Crespo</title>
+<style>
+/* VOICE  caso de estudio de producto, cocina cotidiana, preciso
+   IDEA   la teselación: módulos de dos lóbulos que encastran en la cintura del vecino, como en la puerta de la heladera
+   PICTURE la foto de la heladera teselada a todo el ancho, un mosaico que se arma solo y la explosionada 3D real del condimentero
+   COLOUR crema #F2EFEA, coral #F2663B, verde #1E7A6A, hueso #E9E2D1, negro #1B1B1B (los cuatro colores del producto)
+   TYPE   Syne (la letra del logo) para títulos, Inter para texto
+   LAYOUT bandas a todo el ancho, crema y grafito alternadas; en celular una columna */
+:root{color-scheme:light dark;--bg:light-dark(#F2EFEA,#121212);--ink:light-dark(#1B1B1B,#efece6);--soft:light-dark(#57534d,#b6b0a7);--card:light-dark(#ffffff,#1c1c1c);--hair:light-dark(#d9d3c8,#2f2d2a);--line:light-dark(#1B1B1B,#e6e2da);--coral:#F2663B;--coralt:light-dark(#c4421b,#ff8a62);--teal:#1E7A6A;--bone:#E9E2D1;--ink2:#1B1B1B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,96px)}
+h2{margin:0 0 18px;font-family:Syne,Inter,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h3{margin:0 0 6px;font-weight:750;font-size:20px;line-height:1.25}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;max-width:38em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:12px}
+nav a{text-decoration:none;font-weight:500;padding-block:10px;display:inline-block}
+nav a:hover{color:var(--coralt)}
+nav b{font-weight:800;font-stretch:110%;letter-spacing:-.02em;font-size:18px}
+.hero{position:relative;min-height:clamp(480px,64vw,760px);display:flex;align-items:flex-end;color:#fff;background:#222}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,15,.82) 0%,rgba(15,15,15,.55) 38%,rgba(15,15,15,0) 70%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(36px,6vw,72px)}
+.blob{width:min(360px,72vw);margin-bottom:18px}
+.hero h1{margin:0;font-family:Syne,sans-serif;font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.03em}
+.hero h1 span{color:var(--coral)}
+.hero .sub{margin-top:14px;font-size:clamp(17px,1.6vw,20px);font-weight:600;letter-spacing:.02em}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;border-bottom:1.5px solid var(--line)}
+.meta div{padding:16px 0;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.meta span{color:var(--soft)}
+.dark{background:#1B1B1B;color:#efece6}
+.dark h2{color:#fff}
+.dark .lead{color:#cfc9bf}
+.vid{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.stats div{border-left:3px solid var(--coral);padding-left:14px}
+.stats b{display:block;font-family:Syne,sans-serif;font-weight:600;font-size:clamp(38px,4.4vw,54px);line-height:1}
+.stats span{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.pair figure{margin:0}
+.pair img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.mosaic{background:var(--bone);border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.mosaic svg{width:100%;height:100%;display:block}
+.cell{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.mosaic.off .cell{opacity:0;transform:translateY(-40px) scale(.9)}
+.viewer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#e9e5de 0%,#cfc9c0 100%);border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .hint{position:absolute;left:14px;bottom:12px;font-size:14px;color:#3d3a36;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:999px}
+.stage .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slider{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.slider label{font-weight:600}
+.slider input{flex:1 1 220px;accent-color:var(--coral);height:44px}
+.chips{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.chip{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);outline:1.5px solid var(--hair);cursor:pointer;padding:0}
+.chip[aria-pressed=true]{outline:3px solid var(--line)}
+.chip:focus-visible{outline:3px solid var(--coral)}
+.parts{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.parts li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--hair);font-size:16px}
+.parts .n{width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;align-self:center}
+.parts small{color:var(--soft);font-size:14px;text-align:right}
+.loop{border-radius:6px;overflow:hidden;background:#cfc9c0}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,31%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.steps figure{margin:0;scroll-snap-align:start;background:var(--card);border-radius:6px;overflow:hidden}
+.steps img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.steps .tx{padding:14px 16px 18px}
+.steps .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:14px;margin-right:8px}
+.nav2{display:flex;gap:10px;margin-top:14px}
+.btn{appearance:none;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 16px Inter,sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+.dose img{border-radius:6px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin:16px 0 12px}
+.seg button{appearance:none;border:0;background:transparent;color:inherit;font:600 15px Inter,sans-serif;padding:10px 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#1B1B1B;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,18px)}
+.gal figure{margin:0}
+.gal img{border-radius:6px;width:100%;height:100%;object-fit:cover}
+.g-a{grid-column:span 6}.g-b{grid-column:span 3}.g-c{grid-column:span 3}.g-d{grid-column:span 3}.g-e{grid-column:span 3}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec thead th{color:var(--soft);font-weight:500;border-bottom:1.5px solid var(--line)}
+.spec td:last-child{white-space:nowrap;padding-right:0}
+.scroll{overflow-x:auto}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.next a{font-family:Syne,sans-serif;font-weight:600;font-size:clamp(20px,2.6vw,30px);text-decoration:none}
+.next a:hover{color:var(--coralt)}
+footer{background:#111;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px}
+@media(max-width:860px){.two,.viewer,.dose{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-auto-columns:minmax(250px,72%)}}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)}.g-a,.g-b,.g-c,.g-d,.g-e{grid-column:auto}.pair{grid-template-columns:minmax(0,1fr)}.hero:after{background:linear-gradient(0deg,rgba(15,15,15,.85) 0%,rgba(15,15,15,.5) 50%,rgba(15,15,15,.1) 100%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell{transition:none}}
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<header class="hero">
+  <img src="tesela/hero.jpg" alt="Puerta de heladera con condimenteros TESELA en cuatro colores formando un mosaico">
+  <div class="wrap">
+    <svg class="blob" viewBox="0 0 360 150" role="img" aria-label="TESELA">
+      <path d="M78 8C42 8 8 36 8 75s34 67 70 67c40 0 66-24 102-24s62 24 102 24c36 0 70-28 70-67S318 8 282 8c-40 0-66 24-102 24S118 8 78 8Z" fill="#F2663B"/>
+      <text x="180" y="94" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="50" fill="#1B1B1B" letter-spacing="1">TESELA</text>
+    </svg>
+    <h1>Teselá<br>tu <span>cocina</span></h1>
+    <p class="sub">Condimentero modular magnético</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="meta">
+    <div><span>Contexto</span>Modelística, TP3 · Diseño Industrial UES21</div>
+    <div><span>Autor</span>Manuel Martínez Crespo</div>
+    <div><span>Proceso</span>Inyección de plástico, PP y PETG</div>
+    <div><span>Año</span>2026</div>
+  </div>
+</div>
+
+<main>
+<section class="band dark" aria-labelledby="t-video" style="margin-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <h2 id="t-video">El video de presentación</h2>
+    <p class="lead" style="margin-bottom:26px">De dónde surge la forma, cómo se usa y cómo tesela en la puerta de la heladera. Es el mismo video que abre el QR del panel.</p>
+    <div class="vid"><video src="tesela/video.mp4" poster="tesela/video-poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-prop">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-prop">Un condimentero que vive en la puerta de la heladera</h2>
+      <p class="lead">Su forma de dos lóbulos y una cintura encastra con la del vecino, como las piezas de un mosaico. Cada módulo se pega solo con dos imanes y se combina libremente con los demás. Se agrupa de a dos en el rack dúo para colgarlo o llevarlo a la mesada.</p>
+      <p class="lead" style="margin-top:14px">Libera la mesada, deja los condimentos a mano y dosifica con un giro.</p>
+      <div class="stats">
+        <div><b>2</b><span>imanes por condimentero</span></div>
+        <div><b>3</b><span>dosis: gradual, cerrado y total</span></div>
+        <div><b>4</b><span>condimentos por pack</span></div>
+        <div><b>0</b><span>herramientas para usarlo</span></div>
+      </div>
+    </div>
+    <div class="pair">
+      <figure><img src="tesela/cocinando.jpg" alt="Persona cocinando y sirviendo condimento con un TESELA coral" loading="lazy"><figcaption>En la cocina, sirviendo.</figcaption></figure>
+      <figure><img src="tesela/heladera_mano.jpg" alt="Mano sacando un condimentero coral del rack en la heladera" loading="lazy"><figcaption>En la heladera, de a dos.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-forma" style="padding-top:0">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <h2 id="t-forma">El lóbulo encaja en la cintura del vecino</h2>
+      <p class="lead">La forma sale de la teselación: un módulo de dos lóbulos unidos por una cintura. Al repetirlo y desfasarlo media altura, cada lóbulo calza en la cintura de al lado y el conjunto cubre la superficie sin huecos. Por eso los condimenteros se pueden ordenar como cada uno quiera.</p>
+    </div>
+    <div class="mosaic off" id="mosaic"><svg id="tiles" viewBox="0 0 640 400" role="img" aria-label="Mosaico de módulos de dos lóbulos en coral, verde, hueso y negro, encastrados entre sí"></svg></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-3d" style="background:var(--card)">
+  <div class="wrap">
+    <h2 id="t-3d">Explosionada: 13 piezas</h2>
+    <p class="lead" style="margin-bottom:26px">El modelo 3D definitivo del condimentero (v26). Mové el control para desarmarlo, arrastrá para girarlo y probá los cuatro colores.</p>
+    <div class="viewer">
+      <div>
+        <div class="stage" id="stage">
+          <img class="fallback" id="fallback" src="tesela/s02_explosionado.jpg" alt="Render explosionado del condimentero TESELA">
+          <span class="hint" id="hint">Arrastrá para girar</span>
+        </div>
+        <div class="slider">
+          <label for="ex">Armado</label>
+          <input id="ex" type="range" min="0" max="100" value="0" aria-label="Separación de las piezas">
+          <span style="font-weight:600">Desarmado</span>
+        </div>
+        <div class="chips" role="group" aria-label="Color del cuerpo">
+          <button class="chip" type="button" style="background:#F2663B" data-c="#F2663B" aria-label="Coral" aria-pressed="true"></button>
+          <button class="chip" type="button" style="background:#1E7A6A" data-c="#1E7A6A" aria-label="Verde" aria-pressed="false"></button>
+          <button class="chip" type="button" style="background:#E9E2D1" data-c="#E9E2D1" aria-label="Hueso" aria-pressed="false"></button>
+          <button class="chip" type="button" style="background:#2a2a2a" data-c="#2a2a2a" aria-label="Negro" aria-pressed="false"></button>
+        </div>
+      </div>
+      <ol class="parts">
+        <li><span class="n">1</span><span>Dorso</span><small>PP inyectado · logo calado</small></li>
+        <li><span class="n">2</span><span>Imanes × 2</span><small>neodimio Ø6 × 3 mm</small></li>
+        <li><span class="n">3</span><span>Tornillos × 4</span><small>Parker N° 4 × 1/2"</small></li>
+        <li><span class="n">4</span><span>Frente</span><small>tamiz de 15 agujeros</small></li>
+        <li><span class="n">5</span><span>Traba</span><small>clip en C del disco</small></li>
+        <li><span class="n">6</span><span>Disco</span><small>dosificador de 3 posiciones</small></li>
+        <li><span class="n">7</span><span>Disquito clip</span><small>PETG · 3 pestañas</small></li>
+        <li><span class="n">8</span><span>Rótulo</span><small>vinilo Ø26,5 mm</small></li>
+        <li><span class="n">9</span><span>Tapa</span><small>PETG cristal · bayoneta 1/8</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-anim">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <h2 id="t-anim">Un octavo de vuelta</h2>
+      <p class="lead">La tapa transparente sale con un giro de bayoneta y se lleva el rótulo con ella. Se carga, se vuelve a trabar y el disco elige la salida.</p>
+    </div>
+    <div class="loop"><video src="tesela/animacion.mp4" poster="tesela/animacion-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animación 3D de la tapa saliendo y el condimento cayendo"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-uso" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-uso">Modo de uso</h2>
+    <div class="steps" id="steps">
+      <figure><img src="tesela/u1_sacar.jpg" alt="Sacar el condimentero del rack" loading="lazy"><div class="tx"><h3><span class="k">1</span>Sacar</h3><p>Se despega del rack o de la heladera con una mano.</p></div></figure>
+      <figure><img src="tesela/u2_abrir.jpg" alt="Abrir la tapa transparente con giro de bayoneta" loading="lazy"><div class="tx"><h3><span class="k">2</span>Abrir</h3><p>Bayoneta de 1/8 de vuelta en la tapa transparente.</p></div></figure>
+      <figure><img src="tesela/u3_cargar.jpg" alt="Condimentero abierto con pimentón adentro" loading="lazy"><div class="tx"><h3><span class="k">3</span>Cargar</h3><p>Boca amplia para cargar sin embudo.</p></div></figure>
+      <figure><img src="tesela/u4_etiqueta.jpg" alt="Tapa con el disquito clip y el rótulo de pimentón" loading="lazy"><div class="tx"><h3><span class="k">4</span>Rotular</h3><p>El rótulo se calza con un disquito de tres pestañas y se cambia cuando se quiera.</p></div></figure>
+      <figure><img src="tesela/u5a_gradual.jpg" alt="Disco en posición gradual mostrando el tamiz" loading="lazy"><div class="tx"><h3><span class="k">5</span>Dosificar</h3><p>Un giro del disco elige gradual, cerrado o total.</p></div></figure>
+      <figure><img src="tesela/u6_servir.jpg" alt="Condimentero sirviendo pimentón sobre un plato" loading="lazy"><div class="tx"><h3><span class="k">6</span>Servir</h3><p>Dar vuelta y sacudir.</p></div></figure>
+    </div>
+    <div class="nav2"><button class="btn" type="button" id="prev" aria-label="Paso anterior">←</button><button class="btn" type="button" id="next" aria-label="Paso siguiente">→</button></div>
+
+    <div class="dose">
+      <img id="doseImg" src="tesela/u5a_gradual.jpg" alt="Disco en posición gradual" loading="lazy">
+      <div>
+        <h3 style="font-size:24px">Tres dosis en un disco</h3>
+        <div class="seg" role="group" aria-label="Posición del disco">
+          <button type="button" data-k="gradual" aria-pressed="true">Gradual</button>
+          <button type="button" data-k="cerrado" aria-pressed="false">Cerrado</button>
+          <button type="button" data-k="total" aria-pressed="false">Total</button>
+        </div>
+        <p id="doseTx" class="lead"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-linea" style="background:var(--card)">
+  <div class="wrap">
+    <h2 id="t-linea">Cuatro colores, un rack dúo</h2>
+    <p class="lead" style="margin-bottom:28px">El rack junta dos condimenteros espalda con espalda; el segundo se usa girado 180°. Dos racks forman el pack x4, que se cuelga o viaja completo a la mesada.</p>
+    <div class="gal">
+      <figure class="g-a"><img src="tesela/s01_linea.jpg" alt="Línea de cuatro condimenteros: coral, verde, hueso y negro" loading="lazy"></figure>
+      <figure class="g-b"><img src="tesela/c3_rack_final.jpg" alt="Racks dúo colgados con condimenteros" loading="lazy"></figure>
+      <figure class="g-c"><img src="tesela/s03_rack_explosionado.jpg" alt="Explosionada del rack dúo con dos condimenteros" loading="lazy"></figure>
+      <figure class="g-d"><img src="tesela/l1_logo_dorso.jpg" alt="Logo TESELA en bajo relieve en el dorso" loading="lazy"><figcaption>Logo en bajo relieve en el dorso: sale limpio porque esa cara va sobre la cama de impresión.</figcaption></figure>
+      <figure class="g-e"><img src="tesela/c4_mesada_final.jpg" alt="Pack de condimenteros en la mesada junto a un bowl con hierbas" loading="lazy"><figcaption>El pack x4 viaja completo a la mesada.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-spec">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-spec">Ficha técnica</h2>
+      <div class="scroll">
+        <table class="spec">
+          <thead><tr><th>Ítem</th><th>Detalle</th><th>Medida</th></tr></thead>
+          <tbody>
+            <tr><td>Módulo</td><td>Condimentero de dos lóbulos</td><td>50 × 104 × 39 mm</td></tr>
+            <tr><td>Rack dúo</td><td>Asa de lóbulos, 4 imanes y 4 arandelas de hierro</td><td>116 × 133 × 29 mm</td></tr>
+            <tr><td>Pack x4</td><td>2 racks y 4 condimenteros</td><td>116 × 138 × 87 mm</td></tr>
+            <tr><td>Tamiz</td><td>15 agujeros fuera del eje</td><td>Ø2,1 mm</td></tr>
+            <tr><td>Rótulo</td><td>Papel o vinilo, plantilla A4 de 48</td><td>Ø26,5 mm</td></tr>
+            <tr><td>Herrajes</td><td>4 tornillos Parker N° 4 × 1/2" y 2 imanes por condimentero</td><td>Ø6 × 3 mm</td></tr>
+            <tr><td>Materiales</td><td>PP para cuerpo, disco y rack; PETG cristal para la tapa</td><td>Inyección</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:16px;color:var(--soft)">Prototipos impresos en 3D a partir de los mismos archivos. Versión definitiva del modelo: v26.</p>
+    </div>
+    <figure style="margin:0"><img src="tesela/s04_despiece.jpg" alt="Despiece del condimentero sobre fondo gris" loading="lazy" style="border-radius:6px"><figcaption>Despiece de todas las piezas del condimentero.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" aria-label="Otros proyectos" style="padding-top:0">
+  <div class="wrap next">
+    <a href="nexo.html">← NEXO</a>
+    <a href="index.html#procesos">Todos los proyectos</a>
+    <a href="index.html#otros">Acople Inforest →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2026</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mosaico */
+  const svg = document.getElementById('tiles');
+  const mosaic = document.getElementById('mosaic');
+  const cols = ['#F2663B', '#1E7A6A', '#E9E2D1', '#1B1B1B'];
+  const R = 24, H = 27, W = 18;
+  const shape = `M0 ${-H - R}a${R} ${R} 0 0 1 ${R} ${R}c0 8 -${R - W} 12 -${R - W} ${H}c0 15 ${R - W} 19 ${R - W} ${H}a${R} ${R} 0 0 1 -${2 * R} 0c0 -8 ${R - W} -12 ${R - W} -${H}c0 -15 -${R - W} -19 -${R - W} -${H}a${R} ${R} 0 0 1 ${R} -${R}Z`;
+  let s = 11;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const cells = [];
+  const dx = 44, dy = 2 * H + 2 * R - 0;
+  for (let c = -1; c < 17; c++) for (let r = -1; r < 6; r++) {
+    const x = c * dx, y = r * dy + (c % 2 ? dy / 2 : 0);
+    const col = cols[Math.floor(rnd() * 4)];
+    cells.push(`<path class="cell" d="${shape}" transform="translate(${x} ${y})" fill="${col}" style="transition-delay:${Math.round((c + r) * 40)}ms"/>`);
+  }
+  svg.innerHTML = cells.join('');
+  const mio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { mosaic.classList.remove('off'); mio.disconnect(); } }, { threshold: .3 });
+  if (reduce) mosaic.classList.remove('off'); else mio.observe(mosaic);
+
+  /* Pasos */
+  const steps = document.getElementById('steps');
+  const go = d => steps.scrollBy({ left: d * steps.firstElementChild.getBoundingClientRect().width, behavior: reduce ? 'auto' : 'smooth' });
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+
+  /* Dosis */
+  const dose = {
+    gradual: ['u5a_gradual.jpg', 'Disco en posición gradual', 'El tamiz de 15 agujeros deja caer de a poco: para condimentos finos como pimentón u orégano.'],
+    cerrado: ['u5b_cerrado.jpg', 'Disco en posición cerrado', 'El disco tapa las dos salidas: el condimento queda protegido de la humedad en la heladera.'],
+    total: ['u5c_total.jpg', 'Disco en posición total', 'La boca de salida ampliada deja pasar hojas y granos más grandes, o una cucharada de una vez.']
+  };
+  const doseImg = document.getElementById('doseImg'), doseTx = document.getElementById('doseTx');
+  const setDose = k => { doseImg.src = 'tesela/' + dose[k][0]; doseImg.alt = dose[k][1]; doseTx.textContent = dose[k][2]; document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); };
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setDose(b.dataset.k)));
+  setDose('gradual');
+
+  /* Explosionada 3D */
+  const stage = document.getElementById('stage');
+  const slider = document.getElementById('ex');
+  const chips = [...document.querySelectorAll('.chip')];
+  const offs = { M02_dorso: -26, COM_iman0: -52, COM_iman1: -52, NOR_tornillos: -40, M01_frente: 0, M05_traba: 16, M03_disco: 30, M04_tapa_transparente: 30, M07_disco_cierre: 48, C07_etiqueta: 62 };
+  const start3D = () => {
+    if (!window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls) return;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(32, 4 / 3, 1, 2000);
+    cam.position.set(135, 60, 170);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a847c, 0.85));
+    const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(120, 160, 140); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-140, 60, -120); scene.add(rim);
+    const controls = new THREE.OrbitControls(cam, renderer.domElement);
+    controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 120; controls.maxDistance = 420;
+    const root = new THREE.Group(); scene.add(root);
+    const body = [];
+    const mats = {
+      body: new THREE.MeshStandardMaterial({ color: 0xF2663B, roughness: .62, metalness: 0 }),
+      black: new THREE.MeshStandardMaterial({ color: 0x1d1d1d, roughness: .55 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .08, transmission: 0, transparent: true, opacity: .32, metalness: 0 }),
+      clip: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: .4, transparent: true, opacity: .85 }),
+      label: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .7 }),
+      metal: new THREE.MeshStandardMaterial({ color: 0xb8bcc2, roughness: .3, metalness: .85 })
+    };
+    Object.values(mats).forEach(m => m.color.convertSRGBToLinear());
+    const matFor = n => n.startsWith('M01') || n.startsWith('M02') ? mats.body : n.startsWith('M03') || n.startsWith('M05') ? mats.black : n.startsWith('M04') ? mats.glass : n.startsWith('M07') ? mats.clip : n.startsWith('C07') ? mats.label : mats.metal;
+    const parts = [];
+    new THREE.GLTFLoader().load('tesela/modulo.json', g => {
+      g.scene.traverse(o => {
+        if (!o.isMesh) return;
+        const n = o.name || (o.parent && o.parent.name) || '';
+        const key = Object.keys(offs).find(k => n.startsWith(k) || (o.parent && o.parent.name.startsWith(k)));
+        o.material = matFor(key || n);
+        o.userData.off = key ? offs[key] : 0;
+        parts.push(o);
+      });
+      g.scene.scale.setScalar(1000);
+      root.add(g.scene);
+      parts.forEach(p => { p.userData.z0 = p.position.z; });
+      document.getElementById('fallback').remove();
+      stage.prepend(renderer.domElement);
+      size(); apply();
+      if (!reduce) intro();
+    }, undefined, () => {});
+    let t = 0;
+    const apply = () => { parts.forEach(p => { p.position.z = p.userData.z0 + (p.userData.off / 1000) * t; }); };
+    const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(size); ro.observe(stage);
+    slider.addEventListener('input', () => { t = slider.value / 100; apply(); });
+    chips.forEach(c => c.addEventListener('click', () => { mats.body.color.set(c.dataset.c).convertSRGBToLinear(); chips.forEach(x => x.setAttribute('aria-pressed', String(x === c))); }));
+    controls.addEventListener('start', () => { const h = document.getElementById('hint'); if (h) h.remove(); });
+    const intro = () => {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const step = now => { const f = Math.min(1, (now - t0) / 1800); t = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2; slider.value = Math.round(t * 100); apply(); if (f < 1) requestAnimationFrame(step); };
+        setTimeout(() => requestAnimationFrame(step), 500);
+      }, { threshold: .4 });
+      io.observe(stage);
+    };
+    const loop = () => { controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+    loop();
+  };
+  start3D();
+}
+</script>
+</body>
+</html>

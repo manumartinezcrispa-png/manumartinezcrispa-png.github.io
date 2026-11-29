@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOBLÉS · Manuel Martínez Crespo</title>
+<style>
+/* VOICE  objeto mínimo, silencioso, de una sola pieza
+   IDEA   el pliegue: una chapa plana que se dobla cuatro veces y se vuelve mesa
+   PICTURE el loop del producto a todo el ancho; el perfil real de la chapa plegándose con un control; el modelo 3D que gira
+   COLOUR blanco de estudio, gris degradé, grafito #3b3b3d, tinta #141414 (las dos terminaciones)
+   TYPE   Inter liviano y espaciado para la marca (como el video), Inter para texto, JetBrains Mono para medidas
+   LAYOUT bandas a todo el ancho en grises; en celular una columna */
+:root{color-scheme:light dark;--bg:light-dark(#F3F3F1,#121213);--card:light-dark(#ffffff,#1b1b1c);--ink:light-dark(#141414,#efefec);--soft:light-dark(#5b5b5a,#b3b3b0);--hair:light-dark(#dededa,#2f2f30);--line:light-dark(#141414,#e4e4e1);--graf:#3b3b3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,6vw,100px)}
+.kick{font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+h2{margin:0 0 16px;font-weight:300;font-size:clamp(30px,3.8vw,50px);line-height:1.08;letter-spacing:.02em;text-wrap:balance}
+.lead{font-size:clamp(19px,1.8vw,22px);line-height:1.55;max-width:36em;font-weight:400}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:12px}
+nav a{text-decoration:none;font-weight:500;padding-block:10px;display:inline-block}
+nav b{font-weight:800;font-stretch:110%;letter-spacing:-.02em;font-size:18px}
+.hero{position:relative;background:#cfcfcd;overflow:hidden}
+.hero video,.hero img{width:100%;height:clamp(440px,56vw,780px);object-fit:cover}
+.hero .t{position:absolute;left:0;right:0;top:clamp(24px,5vw,70px);text-align:center;color:#141414}
+.hero h1{margin:0;font-weight:200;font-size:clamp(48px,8vw,118px);letter-spacing:.32em;padding-left:.32em;line-height:1}
+.hero .rule{width:60px;height:1px;background:#141414;margin:18px auto}
+.hero .sub{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:500}
+.quote{text-align:center;font-weight:300;font-size:clamp(24px,3vw,38px);letter-spacing:.01em;padding-block:clamp(36px,5vw,64px) clamp(20px,3vw,36px)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:16px 0;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.meta span{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.stats b{display:block;font-weight:200;font-size:clamp(46px,5vw,72px);line-height:1}
+.stats span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.fold{background:var(--card);border-radius:6px;border:1px solid var(--hair);padding:clamp(14px,2vw,24px)}
+.fold svg{width:100%;height:auto;display:block;aspect-ratio:16/7}
+.fold .ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-weight:500}
+.fold input{flex:1 1 220px;accent-color:#141414;height:44px}
+.fold .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--soft)}
+.dark{background:#161617;color:#efefec}
+.dark h2{color:#fff}
+.dark .lead{color:#c9c9c6}
+.dark .kick{color:#a9a9a6}
+.vid{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:26px}
+.vid video{width:100%;height:100%;object-fit:cover}
+.stage{position:relative;aspect-ratio:16/10;background:radial-gradient(circle at 50% 30%,#fafaf8 0%,#d5d5d2 100%);border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .hint{position:absolute;left:14px;bottom:12px;font-size:14px;color:#333;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:999px}
+.fin{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.fin button{appearance:none;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;color:inherit;font:500 15px Inter,sans-serif;padding:9px 16px;min-height:44px;border-radius:999px;cursor:pointer}
+.fin button i{width:16px;height:16px;border-radius:50%;border:1px solid #999}
+.fin button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fin button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:26px}
+.dets img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:26px}
+.pair img{border-radius:6px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.wide img{border-radius:6px;width:100%}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec thead th{color:var(--soft);font-weight:500;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;margin-top:20px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.next a{font-weight:300;font-size:clamp(20px,2.6vw,30px);text-decoration:none;letter-spacing:.06em;text-transform:uppercase}
+.next a:hover{text-decoration:underline;text-underline-offset:6px}
+footer{background:#111;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.dets{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pair,.stats{grid-template-columns:minmax(0,1fr)}.hero video,.hero img{height:520px}.stage{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<header class="hero">
+  <video id="heroVid" autoplay muted loop playsinline poster="dobles/loop-poster.jpg" aria-label="Mesa DOBLÉS girando en estudio">
+    <source src="dobles/loop.webm" type="video/webm">
+    <source src="dobles/loop.mp4" type="video/mp4">
+  </video>
+  <div class="t">
+    <h1>DOBLÉS</h1>
+    <div class="rule"></div>
+    <p class="sub">Mesa auxiliar · PRONO</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="quote">Mesas que nacen de un pliegue.</p>
+  <div class="meta">
+    <div><span>Materia</span>DAC 3 · Cátedra Rodolfo Alabi · UES21</div>
+    <div><span>Tipo</span>Mobiliario en chapa</div>
+    <div><span>Proceso</span>Corte y plegado, sin soldadura</div>
+    <div><span>Año</span>2025</div>
+  </div>
+</div>
+
+<main>
+<section class="band" aria-labelledby="t-idea">
+  <div class="wrap two">
+    <div>
+      <p class="kick">La idea</p>
+      <h2 id="t-idea">Una sola chapa, cuatro pliegues</h2>
+      <p class="lead">Una mesa auxiliar hecha con una sola pieza de chapa plegada, sin soldaduras ni uniones. Cuatro pliegues forman dos niveles de apoyo en zigzag, y la tapa tiene un agujero por el que pasa una planta que se apoya en la bandeja inferior.</p>
+      <div class="stats">
+        <div><b>1</b><span>pieza de chapa de 2 mm</span></div>
+        <div><b>4</b><span>pliegues</span></div>
+        <div><b>0</b><span>soldaduras</span></div>
+      </div>
+    </div>
+    <div class="fold" aria-labelledby="t-fold">
+      <p class="kick" id="t-fold" style="margin-bottom:6px">Del desarrollo a la mesa · perfil real</p>
+      <svg id="fold" viewBox="0 0 1600 700" role="img" aria-label="Perfil de la chapa que pasa de plana a plegada con cuatro pliegues de 110, 70, 90 y 90 grados"></svg>
+      <div class="ctl"><label for="fx">Plana</label><input id="fx" type="range" min="0" max="100" value="100" aria-label="Plegado de la chapa"><span>Plegada</span></div>
+      <div class="read mono"><span id="r1">4 pliegues: 110° · 70° · 90° · 90°</span><span id="r2">Desarrollo 1498,5 mm</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="t-vid">
+  <div class="wrap">
+    <p class="kick">Video</p>
+    <h2 id="t-vid">El producto en 37 segundos</h2>
+    <div class="vid"><video controls playsinline preload="metadata" poster="dobles/poster.jpg"><source src="dobles/video.webm" type="video/webm"><source src="dobles/video.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-3d">
+  <div class="wrap">
+    <p class="kick">Modelo 3D</p>
+    <h2 id="t-3d">Girala y elegí la terminación</h2>
+    <div class="stage" id="stage">
+      <img class="fallback" id="fallback" src="dobles/familia.jpg" alt="Las dos terminaciones de DOBLÉS: blanco y grafito">
+      <span class="hint" id="hint">Arrastrá para girar</span>
+    </div>
+    <div class="fin" role="group" aria-label="Terminación">
+      <button type="button" data-c="#f1f1ee" aria-pressed="true"><i style="background:#f1f1ee"></i>Blanco</button>
+      <button type="button" data-c="#3b3b3d" aria-pressed="false"><i style="background:#3b3b3d"></i>Grafito</button>
+      <span class="mono" style="color:var(--soft)">Pintura epoxi en polvo</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-det" style="background:var(--card)">
+  <div class="wrap">
+    <p class="kick">Detalles</p>
+    <h2 id="t-det">El pliegue como terminación</h2>
+    <div class="dets">
+      <figure><img src="dobles/detalle_pliegue.jpg" alt="Detalle del pliegue superior con radio interior de 2 mm" loading="lazy"><figcaption>Pliegue de 110° con radio interior de 2 mm.</figcaption></figure>
+      <figure><img src="dobles/detalle_bandeja.jpg" alt="Detalle de la bandeja inferior con su extremo semicircular" loading="lazy"><figcaption>Bandeja a 198 mm del piso, con extremo semicircular.</figcaption></figure>
+      <figure><img src="dobles/alta_blanco.jpg" alt="Vista desde arriba con el agujero de 200 mm de la tapa" loading="lazy"><figcaption>Agujero de Ø 200 mm para la planta.</figcaption></figure>
+    </div>
+    <figure class="wide" style="margin-top:clamp(14px,2vw,24px)"><img src="dobles/desarrollo_chapa.jpg" alt="Desarrollo de la chapa plana antes de plegar, con extremos redondeados y el agujero" loading="lazy"><figcaption>El desarrollo: una chapa plana de extremos redondeados, cortada en láser o plasma y plegada en plegadora.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-uso">
+  <div class="wrap">
+    <p class="kick">En uso</p>
+    <h2 id="t-uso">Con planta, en el living o en la oficina</h2>
+    <div class="pair">
+      <figure><img src="dobles/foto-living.jpg" alt="DOBLÉS blanca con planta junto a un sillón en un living" loading="lazy"><figcaption>Living.</figcaption></figure>
+      <figure><img src="dobles/foto-oficina.jpg" alt="DOBLÉS blanca con planta y revistas en una oficina" loading="lazy"><figcaption>Oficina.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <figure><img src="dobles/en_uso_blanco.jpg" alt="DOBLÉS blanca con planta en estudio" loading="lazy" style="aspect-ratio:16/10"></figure>
+      <figure><img src="dobles/en_uso_grafito.jpg" alt="DOBLÉS grafito con planta en estudio" loading="lazy" style="aspect-ratio:16/10"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-spec" style="background:var(--card)">
+  <div class="wrap two" style="align-items:start">
+    <div>
+      <p class="kick">Ficha técnica</p>
+      <h2 id="t-spec">Medidas y fabricación</h2>
+      <div class="scroll">
+        <table class="spec">
+          <tbody>
+            <tr><td>Material</td><td>Chapa de acero al carbono (chapa dulce) de 2 mm, #14</td></tr>
+            <tr><td>Terminación</td><td>Pintura epoxi en polvo, blanco o grafito</td></tr>
+            <tr><td>Medidas</td><td>580 × 350 × 423 mm (profundidad × ancho × alto)</td></tr>
+            <tr><td>Pliegues</td><td>110°, 70°, 90° y 90°, radio interior 2 mm, factor K 0,4</td></tr>
+            <tr><td>Desarrollo</td><td>1498,5 mm entre centros de los extremos R175</td></tr>
+            <tr><td>Agujero</td><td>Ø 200 mm</td></tr>
+            <tr><td>Bandeja</td><td>A 198 mm del piso, extremo semicircular R175</td></tr>
+            <tr><td>Fabricación</td><td>Corte láser o plasma y plegado en plegadora, sin soldadura</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="btn" href="dobles/paso-a-paso.pdf">Ver el paso a paso (PDF)</a>
+    </div>
+    <figure><img src="dobles/perfil_blanco.jpg" alt="DOBLÉS de perfil: el zigzag de la chapa" loading="lazy" style="border-radius:6px"><figcaption>De perfil se lee el zigzag de una sola chapa.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" aria-label="Otros proyectos">
+  <div class="wrap next">
+    <a href="silla.html">← Silla Estribo</a>
+    <a href="index.html#procesos">Todos los proyectos</a>
+    <a href="nexo.html">NEXO →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2025</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { const v = document.getElementById('heroVid'); v.removeAttribute('autoplay'); v.pause(); }
+
+  /* plegado: geometría real del perfil (geom.py del proyecto) */
+  const R = 3, A = [215.5, 421.9], B = [-368, 421.9], C = [-214.84, 1], D = [214.5, 1], E = [214.5, 196.9], F = [15.5, 196.9];
+  const BEND = [110, 70, 90, 90];
+  const pts = [A, B, C, D, E, F];
+  const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const sb = BEND.map(a => R * Math.tan(a * Math.PI / 360));
+  const segs = [];
+  for (let i = 0; i < 5; i++) {
+    let L = dist(pts[i], pts[i + 1]); if (i > 0) L -= sb[i - 1]; if (i < 4) L -= sb[i];
+    segs.push(['line', L, 0]); if (i < 4) segs.push(['arc', R * BEND[i] * Math.PI / 180, BEND[i] * Math.PI / 180]);
+  }
+  const path = f => {
+    const out = []; let p = [A[0], A[1]], h = Math.PI, bi = 0, baseStart = null, baseH = 0;
+    out.push(p.slice());
+    segs.forEach((sg, idx) => {
+      if (idx === 4) { baseStart = p.slice(); baseH = h; }
+      if (sg[0] === 'line') { p = [p[0] + sg[1] * Math.cos(h), p[1] + sg[1] * Math.sin(h)]; out.push(p.slice()); }
+      else {
+        const a = sg[2] * f; bi++;
+        if (a < 1e-6) { p = [p[0] + sg[1] * Math.cos(h), p[1] + sg[1] * Math.sin(h)]; out.push(p.slice()); }
+        else {
+          const r = sg[1] / a, cx = p[0] - r * Math.sin(h), cy = p[1] + r * Math.cos(h);
+          for (let k = 1; k <= 8; k++) { const hh = h + a * k / 8; out.push([cx + r * Math.sin(hh), cy - r * Math.cos(hh)]); }
+          h += a; p = out[out.length - 1].slice();
+        }
+      }
+    });
+    const rot = -baseH, cs = Math.cos(rot), sn = Math.sin(rot);
+    const anchor = [C[0] + sb[1], 1];
+    return out.map(q => { const x = q[0] - baseStart[0], y = q[1] - baseStart[1]; return [anchor[0] + x * cs - y * sn, anchor[1] + x * sn + y * cs]; });
+  };
+  const svg = document.getElementById('fold'), fx = document.getElementById('fx'), r1 = document.getElementById('r1'), r2 = document.getElementById('r2');
+  const W = 1600, H = 700;
+  let vb;
+  const draw = f => {
+    const P = path(f);
+    let x0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    P.forEach(q => { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
+    const pad = 70, spanX = x1 - x0 + pad * 2, spanY = Math.max(y1, 80) + pad * 1.6;
+    vb = { sc: Math.min(W / spanX, (H - 60) / spanY), cx: (x0 + x1) / 2 };
+    const X = x => W / 2 + (x - vb.cx) * vb.sc, Y = y => H - 60 - y * vb.sc;
+    const d = P.map((q, i) => (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('');
+    const ink = getComputedStyle(document.body).color;
+    let marks = '';
+    if (f > .92) {
+      const lab = [[B, '110°', -46, 34], [C, '70°', -40, -22], [D, '90°', 22, -22], [E, '90°', 22, 30]];
+      marks = lab.map(([p, t, dx, dy]) => `<text x="${(X(p[0]) + dx).toFixed(0)}" y="${(Y(p[1]) + dy).toFixed(0)}" font-family="JetBrains Mono, monospace" font-size="30" fill="${ink}" opacity="${((f - .92) / .08).toFixed(2)}">${t}</text>`).join('');
+    }
+    svg.innerHTML = `<line x1="0" y1="${H - 59}" x2="${W}" y2="${H - 59}" stroke="${ink}" stroke-opacity=".25" stroke-width="2"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>${marks}`;
+    r1.textContent = f > .99 ? '4 pliegues: 110° · 70° · 90° · 90°' : `Plegado ${Math.round(f * 100)} %`;
+    r2.textContent = f > .99 ? 'Alto 423 mm · profundidad 580 mm' : 'Desarrollo 1498,5 mm';
+  };
+  let cur = 1;
+  fx.addEventListener('input', () => { cur = fx.value / 100; draw(cur); });
+  draw(1);
+  if (!reduce) {
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 3200); const e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cur = e; fx.value = Math.round(e * 100); draw(cur); if (k < 1) requestAnimationFrame(step); };
+      cur = 0; fx.value = 0; draw(0);
+      setTimeout(() => requestAnimationFrame(step), 400);
+    }, { threshold: .5 });
+    io.observe(svg);
+  }
+
+  /* modelo 3D */
+  const stage = document.getElementById('stage');
+  const finBtns = [...document.querySelectorAll('.fin button')];
+  if (window.THREE && THREE.GLTFLoader && THREE.OrbitControls) {
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { renderer = null; }
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(30, 16 / 10, 10, 10000);
+      cam.position.set(1250, 560, 620);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x77777a, .55));
+      const k1 = new THREE.DirectionalLight(0xffffff, 1.1); k1.position.set(900, 1300, 300); scene.add(k1);
+      const k2 = new THREE.DirectionalLight(0xffffff, .3); k2.position.set(-700, 500, -900); scene.add(k2);
+      const controls = new THREE.OrbitControls(cam, renderer.domElement);
+      controls.target.set(0, 200, 0); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 700; controls.maxDistance = 2600;
+      controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.2;
+      const mat = new THREE.MeshStandardMaterial({ color: 0xf1f1ee, roughness: .55, metalness: .05, side: THREE.DoubleSide });
+      mat.color.convertSRGBToLinear();
+      new THREE.GLTFLoader().load('dobles/mesa3d.json', g => {
+        g.scene.traverse(o => { if (o.isMesh) o.material = mat; });
+        g.scene.scale.setScalar(1000);
+        scene.add(g.scene);
+        const floor = new THREE.Mesh(new THREE.CircleGeometry(700, 64), new THREE.ShadowMaterial({ opacity: .12 }));
+        floor.rotation.x = -Math.PI / 2; scene.add(floor);
+        document.getElementById('fallback').remove();
+        stage.prepend(renderer.domElement);
+        size();
+      }, undefined, () => {});
+      const base = cam.position.length();
+      const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const d = cam.position.clone().sub(controls.target); d.setLength(base * Math.max(1, 1.2 / cam.aspect)); cam.position.copy(controls.target).add(d); };
+      new ResizeObserver(size).observe(stage);
+      finBtns.forEach(b => b.addEventListener('click', () => { mat.color.set(b.dataset.c).convertSRGBToLinear(); mat.roughness = b.dataset.c === '#3b3b3d' ? .5 : .55; finBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+      controls.addEventListener('start', () => { const h = document.getElementById('hint'); if (h) h.remove(); controls.autoRotate = false; });
+      const loop = () => { controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+      loop();
+    }
+  }
+}
+</script>
+</body>
+</html>

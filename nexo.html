@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXO · Manuel Martínez Crespo</title>
+<style>
+/* VOICE  caso de estudio de producto, cálido y preciso
+   IDEA   el propio maletín NEXO: crema, verde PLA, lomo coral y el pomo azul guían la página
+   PICTURE el kit cerrado recortado en la portada, la película del storyboard, el render abierto con su anatomía y un recorrido que se arma solo
+   COLOUR crema #F1EBDF, verde profundo #1F3528, verde PLA #2E7A62, coral #F0553A, azul pomo #2F7DD0
+   TYPE   Inter pesado y ensanchado para títulos, Inter para texto (igual que el portfolio)
+   LAYOUT bandas a todo el ancho que alternan crema, blanco y verde profundo; en celular una sola columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101712);--ink:light-dark(#17231c,#eef1ec);--soft:light-dark(#4f5d54,#b3beb6);--cream:light-dark(#F1EBDF,#18211b);--deep:#1F3528;--green:light-dark(#2E7A62,#5fb596);--coral:#F0553A;--coralt:light-dark(#c8402a,#ff8a72);--blue:#2F7DD0;--hair:light-dark(#dcd5c6,#2c3a31);--line:light-dark(#17231c,#e2e8e3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,96px)}
+h2{margin:0 0 18px;font-weight:800;font-stretch:112%;font-size:clamp(32px,4.4vw,50px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h3{margin:0 0 6px;font-weight:750;font-size:21px;line-height:1.2}
+.lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45;max-width:36em}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding-block:12px}
+nav a{text-decoration:none;font-weight:500;padding-block:10px;display:inline-block}
+nav b{font-weight:800;font-stretch:110%;letter-spacing:-.02em;font-size:18px}
+nav a:hover{color:var(--coralt)}
+.hero{background:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,72px)}
+.hero .logo{width:min(440px,90%);margin-bottom:18px}
+.hero h1{margin:0 0 14px;font-weight:800;font-stretch:108%;font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.hero .lema{font-size:clamp(20px,2vw,24px);color:var(--green);font-weight:650;margin-bottom:26px}
+.hero .kit{justify-self:center;width:min(100%,520px);filter:drop-shadow(0 28px 30px rgba(31,53,40,.22))}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--line)}
+.meta div{padding:10px 14px 0 0;display:flex;flex-direction:column;font-size:15px;line-height:1.35}
+.meta span{color:var(--soft)}
+.film{background:var(--deep);color:#f1ebdf}
+.film h2{color:#fff}
+.film .lead{color:#d9d2c3;margin-bottom:28px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:16px}
+.btn{appearance:none;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 16px Inter,sans-serif;padding:11px 18px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dots{display:flex;gap:6px;flex:1 1 220px}
+.dots button{flex:1;height:6px;border:0;border-radius:3px;background:rgba(241,235,223,.25);cursor:pointer;padding:0;min-width:10px}
+.dots button.on{background:var(--coral)}
+.cap{color:#d9d2c3;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.facts{display:grid;gap:0;border-top:1.5px solid var(--line)}
+.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.facts dt{color:var(--soft);margin:0}
+.facts dd{margin:0}
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:12px}
+.exp article{background:var(--cream);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.exp img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.exp .tx{padding:18px 20px 22px}
+.exp .tag{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
+.anat{position:relative;background:#fff;border-radius:6px;overflow:hidden}
+.hs{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;background:var(--blue);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.hs[aria-pressed=true]{background:var(--coral)}
+.hs:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.parts{list-style:none;margin:0;padding:0;counter-reset:p;border-top:1.5px solid var(--line)}
+.parts li{border-bottom:1px solid var(--hair)}
+.parts button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;width:100%;padding:12px 4px;cursor:pointer;min-height:44px}
+.parts button:focus-visible{outline:3px solid var(--blue)}
+.parts .n{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.parts li.on .n{background:var(--coral)}
+.parts b{display:block;font-weight:700}
+.parts small{display:block;color:var(--soft);font-size:15px;line-height:1.45}
+.anatgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:28px}
+.gal figure{margin:0}
+.gal img{border-radius:6px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gal figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.maze{background:var(--cream)}
+.board{width:100%;max-width:480px;aspect-ratio:1;justify-self:center}
+.board svg{width:100%;height:100%;display:block}
+.tile{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+.tile.off{opacity:0;transform:scale(1.25)}
+.mctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{appearance:none;border:0;background:transparent;color:inherit;font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.count{margin-top:16px;color:var(--soft);font-size:15px}
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec th,.spec td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec thead th{color:var(--soft);font-weight:500;border-bottom:1.5px solid var(--line)}
+.spec td:last-child{white-space:nowrap}
+.scroll{overflow-x:auto}
+.corte{background:#fff;border-radius:6px;padding:12px;margin-top:22px}
+.web{background:var(--deep);color:#f1ebdf}
+.web h2{color:#fff}
+.web .lead{color:#d9d2c3}
+.web a.btn{text-decoration:none;margin-top:24px}
+.web img{border-radius:6px}
+.tools{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.tools li{padding-left:18px;border-left:3px solid var(--coral)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.next a{font-weight:800;font-stretch:110%;font-size:clamp(24px,3vw,34px);text-decoration:none;letter-spacing:-.02em}
+.next a:hover{color:var(--coralt)}
+footer{background:#111;color:#a9a9a9}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px}
+.vid{border-radius:6px;overflow:hidden;background:#000;aspect-ratio:16/9;margin-top:26px}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,190px);gap:clamp(10px,1.6vw,16px)}
+.photos figure{margin:0;border-radius:6px;overflow:hidden;background:var(--cream)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.p1{grid-column:1/5;grid-row:span 3}.p2{grid-column:5/7;grid-row:span 3}.p3{grid-column:1/3;grid-row:span 3}.p4{grid-column:3/7;grid-row:span 3}.p5{grid-column:1/4;grid-row:span 2}.p6{grid-column:4/7;grid-row:span 2}
+.stage{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#f4f1ea 0%,#ddd6c8 100%);border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.stage .hint{position:absolute;left:14px;bottom:12px;font-size:14px;color:#33403a;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:999px}
+.slider{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap;font-weight:600}
+.slider input{flex:1 1 220px;accent-color:var(--coral);height:44px}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.versions{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.versions li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.versions b{font-weight:800;font-stretch:110%;color:var(--green)}
+.versions li:last-child b{color:var(--coralt)}
+@media(max-width:600px){.photos{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.photos figure{grid-column:auto!important;grid-row:auto!important}.photos img{height:auto;aspect-ratio:3/2}.p2 img,.p3 img{aspect-ratio:2/3}.stage{aspect-ratio:4/3}.versions li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:860px){.hero .wrap,.two,.anatgrid{grid-template-columns:minmax(0,1fr)}.exp{grid-template-columns:minmax(0,1fr)}.hero .kit{max-width:360px}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.meta div{padding-bottom:8px;border-bottom:1px solid var(--hair)}.gal{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.hs{width:30px;height:30px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="nexo/logo.svg" alt="NEXO">
+      <h1>Kit de experiencias para estimular la memoria en adultos mayores</h1>
+      <p class="lema">La memoria también se toca.</p>
+      <div class="meta">
+        <div><span>Contexto</span>Seminario de Práctica, Diseño Industrial UES21</div>
+        <div><span>Equipo</span>Bianca Manneh y Manuel Martínez Crespo</div>
+        <div><span>Año</span>2026</div>
+      </div>
+    </div>
+    <img class="kit" src="nexo/kit-cut.png" alt="Maletín NEXO cerrado: tapas verdes y lomo coral con ojal para colgar">
+  </div>
+</header>
+
+<main>
+<section class="band film" aria-labelledby="t-film">
+  <div class="wrap">
+    <h2 id="t-film">El video del producto</h2>
+    <p class="lead">Qué trae el maletín, cómo se abre, las tres experiencias y la web de apoyo, en un minuto y medio.</p>
+    <div class="vid"><video src="nexo/video.mp4" poster="nexo/video-poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-prob">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-prob">Muchos recursos sueltos para una misma sesión</h2>
+      <p class="lead">En las sesiones de estimulación de memoria, los profesionales usan muchos materiales independientes. Esa fragmentación complica transportarlos, organizarlos y prepararlos antes de cada encuentro.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Usuario</dt><dd>Terapistas ocupacionales, médicos y equipos de salud</dd></div>
+      <div><dt>Destinatario</dt><dd>Personas con deterioro cognitivo leve amnésico</dd></div>
+      <div><dt>Objetivo</dt><dd>Trabajar memoria, tacto y motricidad en una misma sesión, con un objeto que no infantilice</dd></div>
+      <div><dt>Propuesta</dt><dd>Un maletín plegable tipo libro que guarda todo y se convierte en tablero</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-exp" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-exp">Un maletín, tres experiencias</h2>
+    <div class="exp">
+      <article>
+        <img src="nexo/v-memotest.jpg" alt="Fichas de memotest dadas vuelta sobre el tablero" loading="lazy">
+        <div class="tx"><span class="tag" style="background:var(--green)">Memoria</span><h3>Memotest con fotos propias</h3><p>Cada ficha lleva en el dorso un marco donde entra una foto de 35,4 × 35,4 mm: familia, lugares u objetos cotidianos para reconocer, ubicar y conversar.</p></div>
+      </article>
+      <article>
+        <img src="nexo/v-texturas.jpg" alt="Dieciséis fichas verdes de textura en cuatro familias" loading="lazy">
+        <div class="tx"><span class="tag" style="background:var(--coral)">Tacto</span><h3>Texturas graduables</h3><p>Puntos, rayas, ondas y diagonales en cuatro niveles. Se imantan al dorso de las fichas para discriminar, contar y armar pares sin mirar.</p></div>
+      </article>
+      <article>
+        <img src="nexo/v-laberinto.jpg" alt="Laberinto armado sobre el tablero con la tarjeta de recorrido en la barra atril" loading="lazy">
+        <div class="tx"><span class="tag" style="background:var(--blue)">Motricidad</span><h3>Recorrido con bolita</h3><p>Se arma el camino copiando una tarjeta y se guía la bolita con el pomo. Trabaja la pinza, la coordinación ojo-mano y la planificación.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-fotos" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-fotos">El prototipo, impreso y en uso</h2>
+    <p class="lead" style="margin-bottom:26px">Todo el kit impreso en 3D en PLA y armado: el maletín, las fichas, las texturas y el pomo, probados en la entrega.</p>
+    <div class="photos">
+      <figure class="p1"><img src="nexo/foto-2.jpg" alt="Maletín NEXO impreso, abierto con el porta fichas parado, tarjetas y fichas de textura" loading="lazy"></figure>
+      <figure class="p2"><img src="nexo/foto-1.jpg" alt="Maletín abierto visto desde arriba con fichas sobre la tapa perforada" loading="lazy"></figure>
+      <figure class="p3"><img src="nexo/foto-5.jpg" alt="Manuel y Bianca jugando con el kit en el piso" loading="lazy"></figure>
+      <figure class="p4"><img src="nexo/foto-6.jpg" alt="Prueba del kit con tres personas armando un recorrido" loading="lazy"></figure>
+      <figure class="p5"><img src="nexo/foto-3.jpg" alt="Maletín cerrado con fichas y el pomo azul sobre el tablero" loading="lazy"></figure>
+      <figure class="p6"><img src="nexo/foto-4.jpg" alt="Detalle del lomo coral con las bisagras y el ojal" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-3d" style="background:var(--cream)">
+  <div class="wrap">
+    <h2 id="t-3d">Explosionada del maletín</h2>
+    <p class="lead" style="margin-bottom:26px">El ensamble definitivo con sus 64 piezas: tapas, lomo, ojal, porta fichas, 16 fichas, 16 texturas, pomo, barra, chapa e imanes. Mové el control para desarmarlo y arrastrá para girarlo.</p>
+    <div class="stage" id="stage">
+      <img class="fallback" id="fallback" src="nexo/render-abierto.jpg" alt="Render del maletín NEXO abierto">
+      <span class="hint" id="hint">Arrastrá para girar</span>
+    </div>
+    <div class="slider">
+      <label for="ex">Armado</label>
+      <input id="ex" type="range" min="0" max="100" value="0" aria-label="Separación de las piezas">
+      <span>Desarmado</span>
+    </div>
+    <ul class="legend">
+      <li><i style="background:#2E7A62"></i>Tapas y texturas</li>
+      <li><i style="background:#F0553A"></i>Lomo, ojal, porta fichas, fichas y barra</li>
+      <li><i style="background:#2F7DD0"></i>Pomo con bolita</li>
+      <li><i style="background:#b8bcc2"></i>Chapa e imanes</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-anat" style="background:var(--cream)">
+  <div class="wrap">
+    <h2 id="t-anat">Cómo está hecho</h2>
+    <p class="lead" style="margin-bottom:26px">Abierto como un libro, cada pieza tiene su lugar. Tocá los números para ver qué hace cada una.</p>
+    <div class="anatgrid">
+      <div class="anat" id="anat">
+        <img src="nexo/render-frontal.jpg" alt="Render del maletín NEXO abierto, con el porta fichas parado en el centro">
+      </div>
+      <ol class="parts" id="parts"></ol>
+    </div>
+    <div class="gal">
+      <figure><img src="nexo/v-porta.jpg" alt="Porta fichas que se desliza por el riel del lomo" loading="lazy"><figcaption>El porta fichas se desliza por el riel del lomo.</figcaption></figure>
+      <figure><img src="nexo/sb-05.jpg" alt="Ficha de textura imantándose al dorso de una ficha de laberinto" loading="lazy"><figcaption>La textura se imanta al dorso de cada ficha de laberinto.</figcaption></figure>
+      <figure><img src="nexo/sb-08.jpg" alt="Ficha con una foto en el marco del dorso" loading="lazy"><figcaption>La foto entra a presión en el marco del dorso.</figcaption></figure>
+      <figure><img src="nexo/v-mochila.jpg" alt="Maletín colgado de una mochila con un mosquetón" loading="lazy"><figcaption>Con el ojal plegable se cuelga de la mochila.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-maze">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <h2 id="t-maze">Armá un recorrido</h2>
+      <p class="lead">Las 16 fichas de laberinto son 6 rectas, 8 curvas, una partida y una meta. Con ellas se arman desafíos de distinta dificultad, como los que genera la web del kit.</p>
+      <div class="mctrl">
+        <div class="seg" role="group" aria-label="Dificultad">
+          <button type="button" data-len="6" aria-pressed="false">Fácil</button>
+          <button type="button" data-len="10" aria-pressed="true">Medio</button>
+          <button type="button" data-len="14" aria-pressed="false">Difícil</button>
+        </div>
+        <button class="btn fill" id="newPath" type="button">Otro recorrido</button>
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="board"><svg id="board" viewBox="-12 -12 424 424" role="img" aria-label="Tablero de 4 por 4 con un recorrido armado y el pomo avanzando por el canal"></svg></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-proc">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-proc">Ocho versiones hasta el definitivo</h2>
+      <p class="lead">Cada prueba de impresión cambió algo: juegos de décimas de milímetro, piezas que se imprimen sin soporte y un pomo que pasó de tres piezas a una sola.</p>
+    </div>
+    <ol class="versions">
+      <li><b>v4.5</b><span>Las texturas van con el relieve hacia afuera y el aro del dorso calza en el hueco de su ficha.</span></li>
+      <li><b>v4.6</b><span>Porta fichas más holgado: 0,5 mm de juego por cara y riel cola de milano con 0,45 mm.</span></li>
+      <li><b>v4.7</b><span>El porta fichas se imprime parado, con ventanas octogonales. La superficie que mira hacia abajo baja de 48 a 14 cm².</span></li>
+      <li><b>v5.1–5.2</b><span>Pomo más corto y trabas que hacen clic al colocarlo.</span></li>
+      <li><b>v6.0</b><span>Pomo con bolita impreso en una sola pieza, sin soporte: cabeza Ø36 y bolita Ø12 con 0,5 mm de juego.</span></li>
+      <li><b>v6.1</b><span>Pomo centrado, con ranura en V y dos lengüetas con diente a 45°.</span></li>
+      <li><b>v6.2</b><span>Tapa notas en tres piezas planas, con la chapa oculta a 0,7 mm de la cara de juego. Sin interferencias en todo el recorrido de apertura.</span></li>
+      <li><b>v6.3</b><span>Definitiva: barra corrida 33 mm, pomo ajustado a Ø36,4 y hueco para el dedo de Ø27,5.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-spec" style="background:var(--cream)">
+  <div class="wrap two">
+    <div>
+      <h2 id="t-spec">Ficha técnica</h2>
+      <div class="scroll">
+        <table class="spec">
+          <thead><tr><th>Pieza</th><th>Detalle</th><th>Medida</th></tr></thead>
+          <tbody>
+            <tr><td>Maletín plegable</td><td>Cierre por imanes, ojal para colgar</td><td>205 × 200 × 59 mm</td></tr>
+            <tr><td>Tablero</td><td>Imantado, con chapa de acero oculta en la tapa</td><td>160 mm</td></tr>
+            <tr><td>Fichas de laberinto</td><td>16: 6 rectas, 8 curvas, partida y meta</td><td>40 × 40 mm</td></tr>
+            <tr><td>Fichas de textura</td><td>16, en 4 familias y 4 niveles, con imán Ø6 × 3 mm</td><td>33 × 33 mm</td></tr>
+            <tr><td>Pomo con bolita</td><td>Impreso en una pieza, sin soporte</td><td>Ø36,4 mm</td></tr>
+            <tr><td>Porta fichas</td><td>Se desliza por el riel del lomo</td><td>4 × 4</td></tr>
+            <tr><td>Barra atril</td><td>Sujeta las tarjetas de recorrido y las sostiene paradas</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:16px;color:var(--soft)">Todo impreso en 3D en PLA: verde para las tapas y las texturas, coral para el lomo, el porta fichas, las fichas y la barra, y azul para el pomo.</p>
+    </div>
+    <div>
+      <h3>Ajuste fino del pomo</h3>
+      <p>El pomo guarda la bolita adentro y se imprime en una sola pieza. Para que trabe sin forzar, probamos tres diámetros de cabeza: el actual de 36,0 mm, la versión A de 36,4 mm con 0,2 mm de juego lateral y la B de 36,6 mm con 0,1 mm.</p>
+      <div class="corte"><img src="nexo/pomo-corte.png" alt="Corte del pomo junto a la lengüeta en tres versiones: actual 36,0, A 36,4 y B 36,6 mm" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band web" aria-labelledby="t-web">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <h2 id="t-web">Una web para preparar cada sesión</h2>
+      <p class="lead">El kit trae un QR a un sitio de apoyo para el profesional.</p>
+      <ul class="tools">
+        <li><b>Memotest:</b> arma láminas con fotos personales listas para imprimir y recortar.</li>
+        <li><b>Caminos:</b> genera desafíos de laberinto por dificultad, con hoja de solución.</li>
+        <li><b>Texturas:</b> editor 3D para diseñar fichas y descargar el STL.</li>
+      </ul>
+      <a class="btn fill" href="https://nexoarg.netlify.app/">Ver nexoarg.netlify.app</a>
+    </div>
+    <img src="nexo/v-web.jpg" alt="Pantalla del editor de texturas de la web de NEXO" loading="lazy">
+  </div>
+</section>
+
+<section class="band" aria-label="Siguiente proyecto">
+  <div class="wrap next">
+    <a href="index.html#procesos">← Todos los proyectos</a>
+    <a href="tesela.html">TESELA →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2026</span></div></footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Explosionada 3D del maletín */
+  const stage = document.getElementById('stage');
+  const slider = document.getElementById('ex');
+  const C = { green: 0x2E7A62, coral: 0xF0553A, blue: 0x2F7DD0, metal: 0xb8bcc2, white: 0xf4f1ea };
+  const rule = n => {
+    if (n.startsWith('tapa_perforada')) return ['green', [-60, 0, 0]];
+    if (n.startsWith('iman_cierre_P')) return ['metal', [-48, 0, 0]];
+    if (n.startsWith('union_P')) return ['coral', [-34, 0, 34]];
+    if (n.startsWith('textura')) return ['green', [-22, 0, 0]];
+    if (n.startsWith('ficha')) return ['coral', [10, 0, 0]];
+    if (n.startsWith('porta_fichas')) return ['coral', [-6, 0, 0]];
+    if (n.startsWith('lomo')) return ['coral', [0, 0, 50]];
+    if (n.startsWith('ojal')) return ['coral', [0, 0, 82]];
+    if (n.startsWith('union_N')) return ['coral', [44, 0, 34]];
+    if (n.startsWith('iman_cierre_N')) return ['metal', [40, 0, 0]];
+    if (n.startsWith('tapa_notas_cuerpo')) return ['green', [56, 0, 0]];
+    if (n.startsWith('block')) return ['white', [44, 0, -36]];
+    if (n.startsWith('barra')) return ['coral', [44, 0, -62]];
+    if (n.startsWith('iman_barra')) return ['metal', [44, 0, -62]];
+    if (n.startsWith('pomo')) return ['blue', [44, 0, 62]];
+    if (n.startsWith('tapa_notas_placa')) return ['green', [80, 0, 0]];
+    if (n.startsWith('chapa')) return ['metal', [70, 0, 0]];
+    if (n.startsWith('tapa_notas_marco')) return ['green', [96, 0, 0]];
+    return ['white', [0, 0, 0]];
+  };
+  const start3D = () => {
+    if (!window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls) return;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 16 / 9, 1, 4000);
+    cam.position.set(370, 270, 610);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8f897f, 0.85));
+    const key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(200, 320, 260); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-260, 120, -200); scene.add(rim);
+    const controls = new THREE.OrbitControls(cam, renderer.domElement);
+    controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 260; controls.maxDistance = 1000;
+    const mats = {};
+    Object.entries(C).forEach(([k, v]) => { mats[k] = new THREE.MeshStandardMaterial({ color: v, roughness: k === 'metal' ? .35 : .62, metalness: k === 'metal' ? .8 : 0 }); mats[k].color.convertSRGBToLinear(); });
+    const parts = [];
+    let t = 0;
+    const apply = () => parts.forEach(p => p.position.set(p.userData.p0.x + p.userData.d[0] / 1000 * t, p.userData.p0.y + p.userData.d[1] / 1000 * t, p.userData.p0.z + p.userData.d[2] / 1000 * t));
+    new THREE.GLTFLoader().load('nexo/kit3d.json', g => {
+      g.scene.traverse(o => {
+        if (!o.isMesh) return;
+        const n = o.name || (o.parent && o.parent.name) || '';
+        const [m, d] = rule(n);
+        if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+        o.material = mats[m];
+        o.userData.d = d; o.userData.p0 = o.position.clone();
+        parts.push(o);
+      });
+      const pivot = new THREE.Group();
+      g.scene.scale.setScalar(1000);
+      pivot.add(g.scene);
+      pivot.rotation.set(-Math.PI / 2, 0, 0);
+      const turn = new THREE.Group(); turn.add(pivot); turn.rotation.y = -0.12;
+      scene.add(turn);
+      document.getElementById('fallback').remove();
+      stage.prepend(renderer.domElement);
+      size(); apply();
+      if (!reduce) intro();
+    }, undefined, () => {});
+    const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro3 = new ResizeObserver(size); ro3.observe(stage);
+    slider.addEventListener('input', () => { t = slider.value / 100; apply(); });
+    controls.addEventListener('start', () => { const h = document.getElementById('hint'); if (h) h.remove(); });
+    const intro = () => {
+      const io3 = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io3.disconnect();
+        const t0 = performance.now();
+        const step = now => { const f = Math.min(1, (now - t0) / 2200); t = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2; slider.value = Math.round(t * 100); apply(); if (f < 1) requestAnimationFrame(step); };
+        setTimeout(() => requestAnimationFrame(step), 500);
+      }, { threshold: .4 });
+      io3.observe(stage);
+    };
+    const loop = () => { controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+    loop();
+  };
+  start3D();
+
+  /* Anatomía del maletín */
+  const parts = [
+    { x: 26, y: 42, t: 'Tapa perforada', d: 'Bandeja verde con perforaciones, aliviana la pieza y deja ver lo que se guarda.' },
+    { x: 50, y: 22, t: 'Porta fichas', d: 'Panel coral de 4 × 4 que guarda las 16 fichas y se desliza por el riel del lomo.' },
+    { x: 57, y: 54, t: 'Pomo con bolita', d: 'Se apoya un dedo y se guía la bolita por el canal de las fichas.' },
+    { x: 74, y: 60, t: 'Tarjetas y barra atril', d: 'La barra sujeta las tarjetas de recorrido y las sostiene paradas frente al paciente.' },
+    { x: 40, y: 73, t: 'Ojal plegable', d: 'Se despliega para colgar el maletín de la mochila con un mosquetón.' },
+    { x: 31, y: 25, t: 'Imanes de cierre', d: 'Mantienen el maletín cerrado y fijan el tablero.' }
+  ];
+  const anat = document.getElementById('anat');
+  const list = document.getElementById('parts');
+  anat.insertAdjacentHTML('beforeend', parts.map((p, i) => `<button class="hs" type="button" style="left:${p.x}%;top:${p.y}%" aria-pressed="false" aria-label="${esc(p.t)}">${i + 1}</button>`).join(''));
+  list.innerHTML = parts.map((p, i) => `<li><button type="button"><span class="n">${i + 1}</span><span><b>${esc(p.t)}</b><small>${esc(p.d)}</small></span></button></li>`).join('');
+  const hs = [...anat.querySelectorAll('.hs')], li = [...list.children];
+  const pick = k => { hs.forEach((h, i) => h.setAttribute('aria-pressed', String(i === k))); li.forEach((l, i) => l.classList.toggle('on', i === k)); };
+  hs.forEach((h, k) => h.addEventListener('click', () => { pick(k); li[k].scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }));
+  li.forEach((l, k) => l.querySelector('button').addEventListener('click', () => pick(k)));
+  pick(0);
+
+  /* Recorrido: misma lógica que el generador de caminos de la web */
+  const S = 100, DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+  const INV = { recta: 6, curva: 8 };
+  const board = document.getElementById('board');
+  const count = document.getElementById('count');
+  let len = 10, seed = Math.floor(Math.random() * 1e6), anim = null, tos = [];
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const dirBetween = (a, b) => DIRS.findIndex(d => a[0] + d[0] === b[0] && a[1] + d[1] === b[1]);
+  const genPath = (n, sd) => {
+    const rnd = mulberry(sd * 9301 + n * 49297);
+    for (let attempt = 0; attempt < 400; attempt++) {
+      const st = [Math.floor(rnd() * 4), Math.floor(rnd() * 4)], path = [st], seen = new Set([st.join()]);
+      let budget = 6000;
+      const rec = () => {
+        if (--budget < 0) return false;
+        if (path.length >= 3) { let s = 0, c = 0; for (let i = 1; i < path.length - 1; i++) { const d1 = dirBetween(path[i], path[i - 1]), d2 = dirBetween(path[i], path[i + 1]); if ((d1 + 2) % 4 === d2) s++; else c++; } if (s > INV.recta || c > INV.curva) return false; }
+        if (path.length === n) return true;
+        const last = path[path.length - 1];
+        for (const d of [0, 1, 2, 3].sort(() => rnd() - .5)) {
+          const nb = [last[0] + DIRS[d][0], last[1] + DIRS[d][1]];
+          if (nb[0] < 0 || nb[0] > 3 || nb[1] < 0 || nb[1] > 3 || seen.has(nb.join())) continue;
+          path.push(nb); seen.add(nb.join()); if (rec()) return true; path.pop(); seen.delete(nb.join());
+        }
+        return false;
+      };
+      if (rec()) return path;
+    }
+    return null;
+  };
+  const center = c => [c[1] * S + S / 2, c[0] * S + S / 2];
+  const edge = (c, d) => { const [x, y] = center(c); return [x + DIRS[d][1] * S / 2, y + DIRS[d][0] * S / 2]; };
+  const tileDefs = path => path.map((cell, i) => {
+    const din = i > 0 ? dirBetween(cell, path[i - 1]) : null, dout = i < path.length - 1 ? dirBetween(cell, path[i + 1]) : null;
+    if (i === 0) return { cell, type: 'partida', dirs: [dout] };
+    if (i === path.length - 1) return { cell, type: 'meta', dirs: [din] };
+    return { cell, type: (din + 2) % 4 === dout ? 'recta' : 'curva', dirs: [din, dout] };
+  });
+  const chan = 'stroke="#b3361d" stroke-width="30" stroke-linecap="butt" fill="none"';
+  const tileSVG = (t, k) => {
+    const [cx, cy] = center(t.cell), x = cx - S / 2, y = cy - S / 2;
+    let ch = '';
+    if (t.type === 'recta') { const a = edge(t.cell, t.dirs[0]), b = edge(t.cell, t.dirs[1]); ch = `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${chan}/>`; }
+    else if (t.type === 'curva') {
+      const a = edge(t.cell, t.dirs[0]), b = edge(t.cell, t.dirs[1]);
+      const co = [cx + (DIRS[t.dirs[0]][1] + DIRS[t.dirs[1]][1]) * S / 2, cy + (DIRS[t.dirs[0]][0] + DIRS[t.dirs[1]][0]) * S / 2];
+      const cr = (a[0] - co[0]) * (b[1] - co[1]) - (a[1] - co[1]) * (b[0] - co[0]);
+      ch = `<path d="M${a[0]} ${a[1]} A${S / 2} ${S / 2} 0 0 ${cr > 0 ? 1 : 0} ${b[0]} ${b[1]}" ${chan}/>`;
+    } else {
+      const a = edge(t.cell, t.dirs[0]);
+      ch = `<line x1="${a[0]}" y1="${a[1]}" x2="${cx}" y2="${cy}" ${chan}/><circle cx="${cx}" cy="${cy}" r="21" fill="#b3361d"/><circle cx="${cx}" cy="${cy}" r="9" fill="${t.type === 'partida' ? '#f0a12a' : '#2F7DD0'}"/>`;
+    }
+    return `<g class="tile off" data-k="${k}"><rect x="${x + 3}" y="${y + 3}" width="${S - 6}" height="${S - 6}" rx="9" fill="#F0553A"/><rect x="${x + 3}" y="${y + 3}" width="${S - 6}" height="${S - 6}" rx="9" fill="none" stroke="#c8402a" stroke-width="2"/>${ch}</g>`;
+  };
+  const samples = defs => {
+    const pts = [];
+    defs.forEach(t => {
+      const [cx, cy] = center(t.cell);
+      if (t.type === 'partida') { const b = edge(t.cell, t.dirs[0]); for (let s = 0; s <= 10; s++) pts.push([cx + (b[0] - cx) * s / 10, cy + (b[1] - cy) * s / 10]); }
+      else if (t.type === 'meta') { const a = edge(t.cell, t.dirs[0]); for (let s = 0; s <= 10; s++) pts.push([a[0] + (cx - a[0]) * s / 10, a[1] + (cy - a[1]) * s / 10]); }
+      else if (t.type === 'recta') { const a = edge(t.cell, t.dirs[0]), b = edge(t.cell, t.dirs[1]); for (let s = 0; s <= 20; s++) pts.push([a[0] + (b[0] - a[0]) * s / 20, a[1] + (b[1] - a[1]) * s / 20]); }
+      else {
+        const a = edge(t.cell, t.dirs[0]), b = edge(t.cell, t.dirs[1]);
+        const co = [cx + (DIRS[t.dirs[0]][1] + DIRS[t.dirs[1]][1]) * S / 2, cy + (DIRS[t.dirs[0]][0] + DIRS[t.dirs[1]][0]) * S / 2];
+        const t0 = Math.atan2(a[1] - co[1], a[0] - co[0]);
+        let t1 = Math.atan2(b[1] - co[1], b[0] - co[0]), dt = t1 - t0;
+        if (dt > Math.PI) dt -= 2 * Math.PI; if (dt < -Math.PI) dt += 2 * Math.PI;
+        for (let s = 0; s <= 16; s++) { const th = t0 + dt * s / 16; pts.push([co[0] + Math.cos(th) * S / 2, co[1] + Math.sin(th) * S / 2]); }
+      }
+    });
+    return pts;
+  };
+  const render = () => {
+    cancelAnimationFrame(anim); tos.forEach(clearTimeout); tos = [];
+    const path = genPath(len, seed);
+    if (!path) return;
+    const defs = tileDefs(path);
+    const empty = [];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) empty.push(`<rect x="${c * S + 3}" y="${r * S + 3}" width="${S - 6}" height="${S - 6}" rx="9" fill="none" stroke="#2E7A62" stroke-width="2" stroke-dasharray="6 6"/>`);
+    board.innerHTML = `<rect x="-12" y="-12" width="424" height="424" rx="18" fill="#2E7A62"/><rect x="-2" y="-2" width="404" height="404" rx="12" fill="#3f8f75"/>${empty.join('')}${defs.map(tileSVG).join('')}<g id="knob"><circle r="27" fill="#2F7DD0" stroke="#1f5fa6" stroke-width="3"/><circle r="15" fill="none" stroke="#9cc3ee" stroke-width="3"/></g>`;
+    const c = { recta: 0, curva: 0 }; defs.forEach(t => { if (c[t.type] !== undefined) c[t.type]++; });
+    count.textContent = `${defs.length} fichas: ${c.recta} rectas, ${c.curva} curvas, partida y meta.`;
+    const tiles = [...board.querySelectorAll('.tile')], knob = board.querySelector('#knob'), pts = samples(defs);
+    knob.setAttribute('transform', `translate(${pts[0][0]} ${pts[0][1]})`);
+    knob.style.opacity = '0';
+    if (reduce) { tiles.forEach(t => t.classList.remove('off')); knob.style.opacity = '1'; knob.setAttribute('transform', `translate(${pts[pts.length - 1][0]} ${pts[pts.length - 1][1]})`); return; }
+    tiles.forEach((t, k) => tos.push(setTimeout(() => t.classList.remove('off'), 160 + k * 150)));
+    tos.push(setTimeout(() => {
+      knob.style.opacity = '1';
+      const t0 = performance.now(), dur = pts.length * 22;
+      const step = now => {
+        const f = Math.min(1, (now - t0) / dur), p = pts[Math.round(f * (pts.length - 1))];
+        knob.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
+        if (f < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    }, 300 + tiles.length * 150));
+  };
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    len = +b.dataset.len; seed = Math.floor(Math.random() * 1e6); render();
+  }));
+  document.getElementById('newPath').addEventListener('click', () => { seed = Math.floor(Math.random() * 1e6); render(); });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { render(); io.disconnect(); } }, { threshold: .35 });
+  io.observe(board);
+}
+</script>
+</body>
+</html>
