@@ -104,7 +104,7 @@ p{margin:0}
 .hud:before{left:-2px;top:-2px;border-right:0;border-bottom:0}.hud:after{right:-2px;bottom:-2px;border-left:0;border-top:0}
 .tl{position:absolute;z-index:3;left:clamp(22px,2.6vw,36px);top:clamp(20px,2.4vw,34px);background:rgba(0,0,0,.6);padding:6px 10px;font-size:12px}
 .tl b{color:var(--red);font-weight:500}
-.tr{position:absolute;z-index:3;right:clamp(22px,2.6vw,36px);top:clamp(20px,2.4vw,34px);font-size:12px;color:#ddd;text-shadow:0 1px 8px #000}
+.tr{position:absolute;z-index:3;right:clamp(22px,2.6vw,36px);top:clamp(20px,2.4vw,34px);font-size:12px;color:#ddd;background:rgba(0,0,0,.6);padding:6px 10px}
 .ttl{position:absolute;z-index:3;left:clamp(22px,2.6vw,36px);right:clamp(22px,2.6vw,36px);bottom:clamp(20px,2.4vw,34px);display:flex;justify-content:space-between;align-items:end;gap:20px}
 .ttl h4{margin:0;font-family:Syne;font-weight:800;font-size:clamp(30px,6.2vw,100px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .ttl p{color:#e4e2dc;max-width:22em;font-size:16px;line-height:1.5}
@@ -203,7 +203,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
     </div>
     <div class="txt" data-in>
       <p>Estoy en el tramo final de Diseño Industrial en la Universidad Siglo 21. Modelo en SolidWorks y Fusion 360, imprimo, corto en láser, pruebo y vuelvo a ajustar hasta que funcione.</p>
-      <p>Abajo están mis proyectos ordenados por cómo se fabrican: chapa plegada, caño rolado, corte láser, impresión 3D, cerámica cortada a mano y fundición.</p>
+      <p>Abajo están mis proyectos ordenados por cómo se fabrican: chapa plegada, caño rolado, corte láser, impresión 3D, cerámica cortada a mano y fundición en arena.</p>
       <p>También trabajé más de dos años en hotelería y gastronomía en Miami, de cara al cliente y en inglés. De ahí me quedó el trabajo en equipo, los ritmos exigentes y la atención al detalle.</p>
       <div class="datos">
         <div><span class="mono">Carrera</span>Diseño Industrial, UES21</div>
@@ -306,9 +306,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
       </section>
 
       <section class="proc" id="p-fundicion" aria-labelledby="h-fun">
-        <div class="proc-h" data-in><span class="n">06</span><h3 id="h-fun">Fundición</h3><p>Fundición en tierra y herramientas propias impresas en 3D.</p></div>
-        <article class="proj empty" data-in>
-          <div><span class="mono red">● En proceso · 2026</span><h4>Chispa</h4><p>Un dije fundido en tierra y una base de vacío impresa en 3D con encastre a bayoneta: el comienzo de un kit de fundición propio.</p></div>
+        <div class="proc-h" data-in><span class="n">06</span><h3 id="h-fun">Fundición</h3><p>Fundición en arena asistida por vacío, con herramientas propias impresas en 3D.</p></div>
+        <article class="proj" data-in>
+          <a class="frame" href="chispa.html" data-video="chispa/loop.mp4">
+            <img src="web/chispa-kit.jpg" alt="Kit CHISPA: base de vacío, plantilla de corte, cajas de núcleos y porta-anillos" loading="lazy" decoding="async" style="background:#EFEEEB">
+            <div class="hud"></div>
+            <span class="tl mono"><b>●</b> Proyecto propio · 2026</span><span class="tr mono">PETG impreso</span>
+            <div class="ttl"><div><h4>Chispa</h4><p>Un kit para fundir anillos en arena con ayuda de una aspiradora.</p></div><span class="go">Ver proyecto →</span></div>
+          </a>
+          <div class="strip"><img src="web/chispa-base-corte.jpg" alt="Corte de la base de vacío" loading="lazy" decoding="async"><img src="web/chispa-cajas-abiertas.jpg" alt="Cajas de núcleos abiertas" loading="lazy" decoding="async"><img src="web/chispa-portaanillo-caja.jpg" alt="Porta-anillo dentro de la caja de moldeo" loading="lazy" decoding="async"></div>
         </article>
       </section>
     </div>

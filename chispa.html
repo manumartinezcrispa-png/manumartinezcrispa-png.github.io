@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHISPA · Manuel Martínez Crespo</title>
+<meta name="description" content="CHISPA: kit de fundición en arena asistida por vacío. Herramientas impresas en 3D para fundir anillos.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE  de taller: claro, práctico, paso a paso
+   IDEA   el vacío que arrastra el metal hasta el último detalle; cuatro herramientas que trabajan juntas
+   PICTURE renders de estudio en tarjetas claras sobre negro; la base de vacío que se desarma en 3D
+   COLOUR negro #090909, hueso #EDECE8, naranja del kit #F29A1F, rojo de grabación #FF3D2E
+   TYPE   Syne para títulos, Inter para texto, JetBrains Mono para datos
+   LAYOUT bandas a todo el ancho; tarjetas de producto en grilla de 2; una columna en celular */
+:root{--bg:#090909;--ink:#EDECE8;--soft:#a2a19c;--hair:#262625;--card:#131313;--studio:#EFEEEB;--kit:#F29A1F;--rec:#FF3D2E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+p{margin:0}
+figure{margin:0}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(4vw,18px)}
+.band{padding-block:clamp(64px,8vw,120px)}
+.kick{display:block;color:var(--rec);margin-bottom:14px}
+h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64px);line-height:.95;letter-spacing:-.045em;margin:0 0 18px;text-transform:uppercase}
+h3{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;margin:0 0 8px;line-height:1.05}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.55;max-width:38em;color:#d6d4ce}
+
+/* barra */
+nav.mbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(4vw,18px);background:#090909;border-bottom:1px solid var(--hair)}
+nav.mbar a{text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding-block:10px}
+nav.mbar a:hover,nav.mbar a:focus-visible{color:var(--rec)}
+nav.mbar .rec{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rec)}
+nav.mbar .rec:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-right:8px;vertical-align:1px}
+@media(max-width:700px){nav.mbar .rec,nav.mbar .who{display:none}}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,90px) clamp(30px,4vw,60px)}
+.hero .logo{width:min(440px,90%);height:auto;margin-bottom:22px}
+.hero h1{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
+.hero p{color:var(--soft);max-width:30em}
+.hero .shot{background:var(--studio);border-radius:6px;overflow:hidden}
+.hero .shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--hair)}
+.meta div{padding:16px 16px 16px 0;font-size:15px;line-height:1.4}
+.meta span{display:block;color:var(--soft);margin-bottom:4px}
+
+/* video */
+.vid{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.vid video{width:100%;height:100%;object-fit:cover}
+
+/* idea */
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.flow div{border-top:2px solid var(--kit);padding-top:10px;font-size:15px;line-height:1.4}
+.flow b{display:block;font-family:Syne,sans-serif;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.studio{background:var(--studio);border-radius:6px;overflow:hidden}
+.studio img{width:100%;height:auto}
+
+/* productos */
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:34px}
+.prod{background:var(--card);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.prod .studio{border-radius:0}
+.prod .studio img{aspect-ratio:16/10;object-fit:cover}
+.prod .t{padding:20px 22px 24px}
+.prod .n{color:var(--kit);display:block;margin-bottom:8px}
+.prod p{color:#cfcdc7;font-size:16px;line-height:1.55}
+
+/* 3D */
+.three{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stage{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 35%,#f7f6f3,#d9d7d2);border-radius:6px;overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.stage .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:#222;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:99px}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:14px;font-weight:500;flex-wrap:wrap}
+.ctl input{flex:1 1 200px;accent-color:var(--kit);height:44px}
+.parts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.parts li{display:flex;gap:12px;align-items:baseline;font-size:15px;line-height:1.45;color:#d0cec8}
+.parts i{flex:0 0 12px;height:12px;border-radius:3px;transform:translateY(1px)}
+.parts b{color:var(--ink);font-weight:600}
+
+/* pares */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:30px}
+.pair figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+
+/* proceso */
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);counter-reset:s}
+.steps li{background:var(--card);border-radius:6px;overflow:hidden}
+.steps .studio{border-radius:0}
+.steps .studio img{aspect-ratio:1/1;object-fit:cover}
+.steps p{padding:16px 18px 20px;font-size:15px;line-height:1.45;color:#cfcdc7}
+.steps b{display:block;font-family:Syne,sans-serif;font-size:20px;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
+.steps b:before{counter-increment:s;content:counter(s) " ";color:var(--kit)}
+
+/* láminas */
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:30px}
+.boards button{all:unset;display:block;cursor:zoom-in;background:var(--studio);border-radius:4px;overflow:hidden;position:relative}
+.boards button:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+.boards img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 0;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.boards button:hover img{transform:scale(1.03)}
+.boards span{position:absolute;left:10px;bottom:10px;background:rgba(9,9,9,.78);color:#eee;padding:4px 8px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.92)}
+dialog.lb img{max-width:96vw;max-height:86vh;display:block;margin:auto;background:var(--studio)}
+dialog.lb p{color:#bbb;text-align:center;margin-top:10px}
+dialog.lb button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border:1px solid #555;background:#111;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer;padding:0 14px}
+
+/* ficha */
+.spec{width:100%;border-collapse:collapse;font-size:16px}
+.spec td{padding:12px 14px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.spec td:first-child{color:var(--soft);width:34%}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid var(--hair);padding-top:40px}
+.next a{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,32px);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none}
+.next a:hover{color:var(--rec)}
+footer{border-top:1px solid var(--hair);color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:20px}
+
+@media(max-width:900px){
+  .hero,.idea,.three{grid-template-columns:minmax(0,1fr)}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .boards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .prods,.pair{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .stage{aspect-ratio:1/1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="mbar" aria-label="Navegación">
+  <a href="index.html#procesos">← Proyectos</a>
+  <a class="who" href="index.html">Manuel Martínez Crespo</a>
+  <span class="rec">Córdoba, AR</span>
+</nav>
+
+<main>
+<header class="wrap hero">
+  <div>
+    <img class="logo" src="chispa/logo-blanco.png" alt="CHISPA">
+    <h1>Kit de fundición en arena asistida por vacío</h1>
+    <p>Herramientas impresas en 3D para fundir anillos en arena con ayuda de una aspiradora.</p>
+  </div>
+  <figure class="shot"><img src="chispa/kit.jpg" alt="El kit CHISPA completo: base de vacío, plantilla de corte, cajas de núcleos y porta-anillos"></figure>
+</header>
+
+<div class="wrap">
+  <div class="meta">
+    <div><span class="mono">Tipo</span>Proyecto propio</div>
+    <div><span class="mono">Proceso</span>Impresión 3D y fundición en arena</div>
+    <div><span class="mono">Material</span>PETG, capas de 0,2 mm</div>
+    <div><span class="mono">Año</span>2026</div>
+  </div>
+</div>
+
+<section class="band" aria-labelledby="t-vid">
+  <div class="wrap">
+    <span class="kick mono">Video</span>
+    <h2 id="t-vid">El kit en 58 segundos</h2>
+    <div class="vid"><video controls playsinline preload="metadata" poster="chispa/video-poster.jpg"><source src="chispa/video.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-idea" style="padding-top:0">
+  <div class="wrap idea">
+    <div>
+      <span class="kick mono">La idea</span>
+      <h2 id="t-idea">El vacío lleva el metal hasta el último detalle</h2>
+      <p class="lead">Una aspiradora genera vacío a través de la arena y arrastra el metal fundido hasta los detalles más finos del molde. Alrededor de esa idea armé cuatro herramientas que trabajan juntas.</p>
+      <div class="flow">
+        <div><b>Aspiradora</b>Genera el vacío por debajo.</div>
+        <div><b>Arena</b>Deja pasar el aire, no el metal.</div>
+        <div><b>Metal</b>Llena el molde completo.</div>
+      </div>
+    </div>
+    <figure class="studio"><img src="chispa/base-corte.jpg" alt="Corte de la base de vacío: el aire baja por la malla y sale por el acople hacia la aspiradora" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-prod" style="background:#0e0e0e">
+  <div class="wrap">
+    <span class="kick mono">El kit</span>
+    <h2 id="t-prod">Cuatro herramientas</h2>
+    <div class="prods">
+      <article class="prod">
+        <figure class="studio"><img src="chispa/base-armada.jpg" alt="Base de vacío armada con el tubo de moldeo y el acople a la aspiradora" loading="lazy" decoding="async"></figure>
+        <div class="t"><span class="n mono">01 · Base de vacío</span><h3>Donde se cuela el metal</h3><p>Cuerpo, tapa roscada a 45°, junta de silicona y malla. Se conecta a la aspiradora con un acople de Ø 30 mm con O-ring, a bayoneta, o con un acople macho para aspiradora de mano.</p></div>
+      </article>
+      <article class="prod">
+        <figure class="studio"><img src="chispa/plantilla.jpg" alt="Plantilla de corte naranja y junta de silicona roja" loading="lazy" decoding="async"></figure>
+        <div class="t"><span class="n mono">02 · Plantilla de corte</span><h3>Una junta perfecta con un cúter</h3><p>Se apoya sobre la silicona y se recorren los dos bordes: sale la junta exacta para la base, de Ø 94 mm por fuera y Ø 40 mm por dentro.</p></div>
+      </article>
+      <article class="prod">
+        <figure class="studio"><img src="chispa/cajas-abiertas.jpg" alt="Cajas de núcleos abiertas con los núcleos de arena de cada talle" loading="lazy" decoding="async"></figure>
+        <div class="t"><span class="n mono">03 · Cajas de núcleos</span><h3>Núcleos de arena, talles 4 a 13</h3><p>Dos barras partidas que cierran con perilla y bulón M5. Las tuercas quedan embutidas durante la impresión, con una pausa a 7 mm de altura. Se abren y sale el núcleo listo, con su talle grabado.</p></div>
+      </article>
+      <article class="prod">
+        <figure class="studio"><img src="chispa/portaanillos.jpg" alt="Porta-anillos modular: diez tubos de talles distintos y un eje" loading="lazy" decoding="async"></figure>
+        <div class="t"><span class="n mono">04 · Porta-anillos modular</span><h3>Un eje, diez talles</h3><p>Diez tubos de 22,5 mm, uno por talle del 4 al 13, y un eje en dos mitades iguales que centra el tubo elegido y calza en las muescas de la caja de moldeo.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-3d">
+  <div class="wrap three">
+    <div>
+      <div class="stage" id="stage">
+        <img class="fallback" id="fallback" src="chispa/base-despiece.jpg" alt="Despiece de la base de vacío">
+        <span class="hint" id="hint">Arrastrá para girar</span>
+      </div>
+      <div class="ctl"><label for="ex">Armada</label><input id="ex" type="range" min="0" max="100" value="0" aria-label="Separar las piezas de la base de vacío"><span>Desarmada</span></div>
+    </div>
+    <div>
+      <span class="kick mono">Modelo 3D</span>
+      <h2 id="t-3d">La base, pieza por pieza</h2>
+      <p class="lead" style="font-size:17px">Movés el control y la base se desarma. Son las piezas reales del modelo que se imprime.</p>
+      <ul class="parts">
+        <li><i style="background:#3c3f44"></i><span><b>Cuerpo y tapa</b> · la tapa enrosca a 45° y aprieta la junta.</span></li>
+        <li><i style="background:#E4532F"></i><span><b>Junta de silicona</b> · cortada con la plantilla.</span></li>
+        <li><i style="background:#a9adb2"></i><span><b>Malla</b> · sostiene la arena y deja pasar el aire.</span></li>
+        <li><i style="background:#F29A1F"></i><span><b>Acople Ø 30 mm</b> · a bayoneta, hacia la aspiradora.</span></li>
+        <li><i style="background:#1a1a1a;border:1px solid #444"></i><span><b>O-rings</b> · sellan la tapa y el acople.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-proc" style="background:#0e0e0e">
+  <div class="wrap">
+    <span class="kick mono">El proceso</span>
+    <h2 id="t-proc">Cómo se usa</h2>
+    <ol class="steps">
+      <li><figure class="studio"><img src="chispa/portaanillos.jpg" alt="Anillo montado en el tubo de su talle" loading="lazy" decoding="async" style="object-position:30% 80%"></figure><p><b>Montás el anillo</b>en el tubo de su talle.</p></li>
+      <li><figure class="studio"><img src="chispa/portaanillo-caja.jpg" alt="Porta-anillo dentro de la caja de moldeo" loading="lazy" decoding="async"></figure><p><b>Moldeás en la caja</b>apisonando la arena alrededor.</p></li>
+      <li><figure class="studio"><img src="chispa/cajas-abiertas.jpg" alt="Núcleo de arena saliendo de la caja de núcleos" loading="lazy" decoding="async" style="object-position:60% 50%"></figure><p><b>Colocás el núcleo</b>que sale de la caja de núcleos.</p></li>
+      <li><figure class="studio"><img src="chispa/base-armada.jpg" alt="Base de vacío conectada a la aspiradora" loading="lazy" decoding="async" style="object-position:35% 50%"></figure><p><b>Colás con vacío</b>y el metal llena todo el molde.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-desp">
+  <div class="wrap">
+    <span class="kick mono">Detalle</span>
+    <h2 id="t-desp">Base compacta</h2>
+    <div class="pair">
+      <figure><div class="studio"><img src="chispa/base-despiece.jpg" alt="Despiece de la base de vacío compacta" loading="lazy" decoding="async"></div><figcaption>Despiece: tubo, junta, malla, tapa, cuerpo y acople.</figcaption></figure>
+      <figure><div class="studio"><img src="chispa/base-sin-caja.jpg" alt="La base sin la caja de moldeo, con la junta roja y la malla a la vista" loading="lazy" decoding="async"></div><figcaption>Sin la caja: la junta roja sella y la malla sostiene la arena.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-lam" style="background:#0e0e0e">
+  <div class="wrap">
+    <span class="kick mono">Proceso de diseño</span>
+    <h2 id="t-lam">Láminas</h2>
+    <p class="lead" style="font-size:17px">Las decisiones de cada pieza: medidas, talles, acoples y la versión compacta de la base. Tocá una para verla grande.</p>
+    <div class="boards">
+      <button type="button" data-cap="Versión compacta de la base de vacío"><img src="chispa/lamina-compacta.jpg" alt="Lámina: versión compacta de la base de vacío roscada" loading="lazy" decoding="async"><span class="mono">Base compacta</span></button>
+      <button type="button" data-cap="Acople de 30 mm con ranura para O-ring"><img src="chispa/lamina-oring-acople.jpg" alt="Lámina: acople de 30 mm con ranura para O-ring" loading="lazy" decoding="async"><span class="mono">Acople Ø 30</span></button>
+      <button type="button" data-cap="Acople macho para aspiradora de mano"><img src="chispa/lamina-acople-macho.jpg" alt="Lámina: acople macho para aspiradora de mano" loading="lazy" decoding="async"><span class="mono">Acople macho</span></button>
+      <button type="button" data-cap="Plantilla de corte de la junta"><img src="chispa/lamina-plantilla.jpg" alt="Lámina: plantilla de corte de la junta de silicona" loading="lazy" decoding="async"><span class="mono">Plantilla</span></button>
+      <button type="button" data-cap="Porta-anillos modular: un eje y diez tubos"><img src="chispa/lamina-modular.jpg" alt="Lámina: porta-anillos modular" loading="lazy" decoding="async"><span class="mono">Porta-anillos</span></button>
+      <button type="button" data-cap="Talles grabados en cada agujero de las cajas de núcleos"><img src="chispa/lamina-talles-D.jpg" alt="Lámina: talles grabados en las cajas de núcleos" loading="lazy" decoding="async"><span class="mono">Talles</span></button>
+    </div>
+  </div>
+</section>
+<dialog class="lb" id="lb" aria-label="Lámina ampliada"><button type="button" id="lbx">Cerrar ✕</button><img id="lbi" alt=""><p id="lbc" class="mono"></p></dialog>
+
+<section class="band" aria-labelledby="t-spec">
+  <div class="wrap idea" style="align-items:start">
+    <div>
+      <span class="kick mono">Ficha técnica</span>
+      <h2 id="t-spec">Impresión y herrajes</h2>
+      <table class="spec">
+        <tbody>
+          <tr><td>Impresora</td><td>Creality Ender-3 V3 KE</td></tr>
+          <tr><td>Material</td><td>PETG, capas de 0,2 mm</td></tr>
+          <tr><td>Soportes</td><td>Piezas orientadas para imprimir sin soportes, salvo los acoples (soportes solo desde la cama)</td></tr>
+          <tr><td>Cajas de núcleos</td><td>Por barra: 2 bulones hexagonales M5 × 30, 2 tuercas M5 y perillas pegadas a la cabeza del bulón</td></tr>
+          <tr><td>Acople Ø 30</td><td>O-ring de 3,5 mm de sección</td></tr>
+          <tr><td>Junta</td><td>Silicona, Ø 94 / Ø 40 mm</td></tr>
+          <tr><td>Talles</td><td>4 a 13, núcleos de 22 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="studio"><img src="chispa/cajas-cerradas.jpg" alt="Cajas de núcleos cerradas con sus perillas" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
+<section class="band" aria-label="Otros proyectos" style="padding-top:0">
+  <div class="wrap next">
+    <a href="ladrillo.html">← Del módulo al sistema</a>
+    <a href="index.html#procesos">Todos los proyectos</a>
+    <a href="dobles.html">DOBLÉS →</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap mono"><span>Manuel Martínez Crespo · Diseño industrial</span><span>2026</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* láminas ampliadas */
+  const d = document.getElementById('lb'), im = document.getElementById('lbi'), c = document.getElementById('lbc');
+  document.querySelectorAll('.boards button').forEach(b => b.addEventListener('click', () => {
+    const i = b.querySelector('img'); im.src = i.src; im.alt = i.alt; c.textContent = b.dataset.cap;
+    if (d.showModal) d.showModal(); else window.open(i.src);
+  }));
+  document.getElementById('lbx').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+
+  /* base de vacío en 3D, se desarma con el control */
+  const stage = document.getElementById('stage'), ex = document.getElementById('ex');
+  if (!(window.THREE && THREE.GLTFLoader && THREE.OrbitControls)) return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 4 / 3, 5, 5000);
+  cam.position.set(380, 300, 420);
+  const base = cam.position.length();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6d6d70, .6));
+  const k1 = new THREE.DirectionalLight(0xffffff, 1.0); k1.position.set(300, 500, 250); scene.add(k1);
+  const k2 = new THREE.DirectionalLight(0xffffff, .35); k2.position.set(-400, 200, -300); scene.add(k2);
+  const controls = new THREE.OrbitControls(cam, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 220; controls.maxDistance = 900;
+  controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.1;
+  const COLORS = { cuerpo: ['#3c3f44', .6, 0], tapa: ['#2f3236', .6, 0], junta: ['#E4532F', .7, 0], malla: ['#a9adb2', .35, .6], acople_30mm: ['#F29A1F', .55, 0], oring_tapa: ['#151515', .5, 0], 'oring_acople_3.5': ['#151515', .5, 0] };
+  /* separación de cada pieza en mm (coordenadas del modelo, z hacia arriba) */
+  const OFF = { tapa: [0, 0, 80], oring_tapa: [0, 0, 42], malla: [0, 0, 118], junta: [0, 0, 150], acople_30mm: [80, 0, 0], 'oring_acople_3.5': [42, 0, 0], cuerpo: [0, 0, 0] };
+  const parts = [];
+  const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const dv = cam.position.clone().sub(controls.target); dv.setLength(base * Math.max(1, 1.3 / cam.aspect)); cam.position.copy(controls.target).add(dv); };
+  new THREE.GLTFLoader().load('chispa/base3d.json', g => {
+    g.scene.scale.setScalar(1000);
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      let n = o.name, p = o; while (p && !COLORS[n]) { p = p.parent; n = p ? p.name : ''; }
+      const c = COLORS[n] || ['#888888', .6, 0];
+      const col = new THREE.Color(c[0]).convertSRGBToLinear();
+      o.material = new THREE.MeshStandardMaterial({ color: col, roughness: c[1], metalness: c[2], side: THREE.DoubleSide });
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+      const key = (OFF[o.name] ? o : (OFF[n] ? (o.parent && o.parent.name === n ? o.parent : o) : o));
+      if (!parts.includes(key)) { key.userData.base = key.position.clone(); key.userData.off = OFF[n] || [0, 0, 0]; parts.push(key); }
+    });
+    root.add(g.scene);
+    /* centrar en el cuerpo (cuerpo va de -58 a 80 en x, 0 a 67 en z) */
+    g.scene.position.set(-30, 0, -45);
+    controls.target.set(0, 40, 0);
+    document.getElementById('fallback').remove();
+    stage.prepend(renderer.domElement); size();
+    apply(+ex.value / 100);
+    if (!reduce) {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+        const t0 = performance.now();
+        const step = now => { const k = Math.min(1, (now - t0) / 2200); const e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; const v = e * .75; ex.value = Math.round(v * 100); apply(v); if (k < 1) requestAnimationFrame(step); };
+        setTimeout(() => requestAnimationFrame(step), 500);
+      }, { threshold: .5 });
+      io.observe(stage);
+    }
+  }, undefined, () => {});
+  const apply = t => parts.forEach(p => { const b = p.userData.base, o = p.userData.off; p.position.set(b.x + o[0] / 1000 * t, b.y + o[1] / 1000 * t, b.z + o[2] / 1000 * t); });
+  ex.addEventListener('input', () => apply(ex.value / 100));
+  new ResizeObserver(size).observe(stage);
+  controls.addEventListener('start', () => { const h = document.getElementById('hint'); if (h) h.remove(); controls.autoRotate = false; });
+  const loop = () => { controls.update(); renderer.render(scene, cam); requestAnimationFrame(loop); };
+  loop();
+})();
+</script>
+</body>
+</html>
