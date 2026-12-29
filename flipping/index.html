@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Edificios para flipping</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+:root{--ink:#202124;--dim:#5f6368;--line:#dadce0;--pin:#d93025;--ok:#188038;--blue:#1a5fd0;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;font:16px/1.4 Roboto,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;overflow:hidden}
+button,input{font:inherit;color:inherit}h2,p{margin:0}a{color:var(--blue)}:focus-visible{outline:3px solid #f9ab00;outline-offset:-2px}
+#map{position:absolute;inset:0 0 calc(60px + var(--sb));z-index:0;background:#e8eaed}.leaflet-container{font:inherit}
+.p{border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:26px;height:26px;background:var(--pin);border:2px solid #fff;box-shadow:0 1px 4px #0007;display:grid;place-items:center}.p::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.p.ok{background:var(--ok)}.p.ok::after{content:"✓";background:none;width:auto;height:auto;color:#fff;font:700 14px/1 sans-serif;transform:rotate(45deg)}.p.v{background:var(--blue)}.p.v.ok{background:var(--ok)}.p.sel{width:36px;height:36px;margin:-10px 0 0 -5px}
+.yo{width:18px;height:18px;border-radius:50%;background:#4285f4;border:3px solid #fff;box-shadow:0 0 0 6px #4285f433}
+#top{position:absolute;z-index:5;left:12px;right:12px;top:calc(12px + var(--st));max-width:480px}#q{width:100%;height:48px;border:0;border-radius:24px;padding:0 20px;box-shadow:0 1px 6px #0005;background:#fff}
+#sug{background:#fff;border-radius:12px;margin-top:6px;box-shadow:0 1px 6px #0005;overflow:hidden}#sug button{display:block;width:100%;min-height:46px;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:0 20px}
+#loc{position:absolute;z-index:4;right:12px;bottom:calc(76px + var(--sb));width:52px;height:52px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 6px #0005}
+nav{position:absolute;z-index:20;left:0;right:0;bottom:0;height:calc(60px + var(--sb));padding-bottom:var(--sb);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}nav button{border:0;background:none;font-weight:500;color:var(--dim);border-top:3px solid transparent}nav [aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.pg{position:absolute;z-index:10;inset:0 0 calc(60px + var(--sb));background:#fff;overflow-y:auto;padding:calc(16px + var(--st)) max(16px,calc(50vw - 340px)) 24px}h2{font-size:26px;line-height:1.2;font-weight:700}.sm{font-size:14px;color:var(--dim)}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tb button{min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff}.tb [aria-pressed=true]{background:#e8f0fe;border-color:#e8f0fe;color:#174ea6;font-weight:600}
+.r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line)}.ck{height:60px;border:0;background:none;padding:0;text-align:left}.ck i{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--dim);border-radius:6px;color:transparent;font:700 17px/1 sans-serif}.on .ck i{background:var(--ok);border-color:var(--ok);color:#fff}
+.nm{border:0;background:none;text-align:left;min-height:60px;padding:8px 8px 8px 0;font-weight:600;line-height:1.25}.nm small{display:block;font-weight:400;font-size:14px;color:var(--dim)}.on .nm span{text-decoration:line-through;color:var(--dim)}
+.ad{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.ad b{font-size:20px;display:block}.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:12px;padding:3px 10px;margin:8px 0;background:#e6f4ea;color:#0d652d}.tag.q{background:#fef0c7;color:#6b4300}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ac>*{min-height:46px;border-radius:23px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;font-weight:600;font-size:15px;text-decoration:none;background:#fff;color:var(--blue);padding:0 8px}.ac .f{background:var(--blue);color:#fff;border-color:var(--blue)}.ac .g{background:var(--ok);color:#fff;border-color:var(--ok)}
+#sh{position:absolute;z-index:8;left:0;right:0;bottom:calc(60px + var(--sb));max-width:480px;max-height:68%;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -2px 14px #0004}#sv{display:block;width:100%;height:190px;border:0;background:#dfe3e8}.in{padding:14px 16px 18px}#sh h2{font-size:22px;padding-right:0}
+#cl{position:sticky;top:8px;float:right;margin:8px 8px -52px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 5px #0006;font-size:22px;line-height:1}
+#nt{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-top:12px}#al{position:absolute;z-index:30;left:16px;right:16px;bottom:calc(76px + var(--sb));background:#202124;color:#fff;border-radius:10px;padding:12px 16px;max-width:448px}
+</style></head><body>
+<div id="map"></div>
+<div id="top"><input id="q" type="search" placeholder="Buscar edificio" aria-label="Buscar edificio" autocomplete="off"><div id="sug" hidden></div></div>
+<button id="loc" aria-label="Mi ubicación"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5fd0" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="#1a5fd0"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button>
+<section id="sh" hidden aria-label="Edificio"><button id="cl" aria-label="Cerrar">×</button><iframe id="sv" title="Street View del edificio" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="in" id="inf"></div></section>
+<main id="li" class="pg" hidden><h2>Folletos</h2><p id="cnt" class="sm" role="status"></p><div class="tb"><button data-t="" aria-pressed="true">Todos</button><button data-t="p" aria-pressed="false">Faltan</button><button data-t="e" aria-pressed="false">Entregados</button></div><div id="rows"></div></main>
+<main id="me" class="pg" hidden><h2>Mercado</h2><p class="sm">Avisos activos en Zonaprop, revisados el 29 de diciembre de 2026. En todos publica una persona, no una inmobiliaria, y el texto no menciona ninguna. Igual preguntá si es el dueño antes de avanzar.</p><div id="ads"></div></main>
+<nav><button data-v="map" aria-pressed="true">Mapa</button><button data-v="li" aria-pressed="false">Folletos</button><button data-v="me" aria-pressed="false">Mercado</button></nav>
+<p id="al" role="alert" hidden></p>
+<script src="leaflet.js"></script>
+<script>{
+const B=[
+{"i":"59492418","d":"27 de Abril 236","u":48500,"m":38,"e":67,"n":"Balcón, alquilado","y":-31.41604,"x":-64.18765},
+{"i":"60550334","d":"27 de Abril 980","u":58000,"m":52,"e":null,"n":"2 dormitorios, unos 47 años, apto crédito","y":-31.41315,"x":-64.19738},
+{"i":"54524454","d":"9 de Julio 800","u":40000,"m":32,"e":90,"n":"Escritura inmediata, parquet","y":-31.41162,"x":-64.19427},
+{"i":"60377881","d":"General Alvear 335","u":45000,"m":40,"e":98,"n":"Contrafrente, 7 pisos con ascensor","y":-31.41288,"x":-64.17985},
+{"i":"59253910","d":"General Alvear 47","u":43000,"m":40,"e":70,"n":"El aviso dice venta urgente, apto crédito","y":-31.41626,"x":-64.18133},
+{"i":"60950073","d":"General Alvear 53","u":70000,"m":50,"e":105,"n":"1 dormitorio, alquilado con contrato de 24 meses","y":-31.41642,"x":-64.18136},
+{"i":"60302875","d":"Balcarce 296","u":55000,"m":45,"e":95,"n":"30 años, apto crédito","y":-31.42167,"x":-64.17749},
+{"i":"59419061","d":"Balcarce 346","u":52000,"m":55,"e":135,"n":"Cesión de boleto, alquilado hasta nov. 2027","y":-31.42226,"x":-64.17771},
+{"i":"59629178","d":"Belgrano 165","u":43000,"m":30,"e":100,"n":"Alquilado hasta abr. 2027","y":-31.41668,"x":-64.18887},
+{"i":"59840370","d":"Belgrano 248","u":46000,"m":null,"e":100,"n":"Alquilado, cochera opcional","y":-31.41754,"x":-64.18948},
+{"i":"58880939","d":"Belgrano 317","u":37000,"m":32,"e":75,"n":"Monoambiente interno, 40 años, apto crédito","y":-31.41855,"x":-64.18965},
+{"i":"60452420","d":"Belgrano 557","u":50000,"m":31,"e":99,"n":"Desocupado, apto crédito","y":-31.42157,"x":-64.1905},
+{"i":"60361748","d":"Belgrano 89","u":50000,"m":null,"e":null,"n":"1 dormitorio, ocupado hasta fines de dic. 2026","y":-31.41579,"x":-64.18849},
+{"i":"61048904","d":"Bolivia 187","u":60000,"m":38,"e":135,"n":"Vista al Parque de las Tejas","y":-31.43157,"x":-64.18799},
+{"i":"60774523","d":"Bolivia 235","u":95000,"m":50,"e":180,"n":"1 dormitorio al frente, 15 años, apto crédito","y":-31.4318,"x":-64.18739},
+{"i":"60864470","d":"Buenos Aires 445","u":55000,"m":32,"e":120,"n":"34 años, alquilado hasta abr. 2028","y":-31.42216,"x":-64.18428},
+{"i":"60508395","d":"Calixto del Corro 14","u":49000,"m":48,"e":170,"n":"Alquilado hasta ene. 2027","y":-31.41335,"x":-64.19362},
+{"i":"60931122","d":"Pasaje Carlucci 79","u":63000,"m":36,"e":90,"n":"Entrega inmediata, apto crédito","y":-31.42969,"x":-64.18865},
+{"i":"60156286","d":"Bv. Chacabuco 375","u":44000,"m":33,"e":75,"n":"Monoambiente, escritura","y":-31.42154,"x":-64.18163},
+{"i":"60963605","d":"Bv. Chacabuco 53","u":48000,"m":36,"e":120,"n":"40 años, dos ascensores","y":-31.41785,"x":-64.18008},
+{"i":"60276776","d":"Chile 210","u":59000,"m":28,"e":55,"n":"Varias unidades en venta, apto crédito","y":-31.43071,"x":-64.187},
+{"i":"57174015","d":"Av. Colón 185","u":43000,"m":38,"e":100,"n":"Alquilado hasta ene. 2027","y":-31.41324,"x":-64.1852},
+{"i":"60734232","d":"Av. Colón 251","u":50000,"m":32,"e":100,"n":"Balcón","y":-31.41281,"x":-64.18648,"t":"Torre del Centro"},
+{"i":"61018954","d":"Av. Colón 650","u":53000,"m":45,"e":90,"n":"Alquilado","y":-31.41088,"x":-64.19193},
+{"i":"58920029","d":"Deán Funes 353","u":37000,"m":40,"e":null,"n":"Monoambiente con dormitorio integrado","y":-31.41466,"x":-64.18892},
+{"i":"57608387","d":"Deán Funes 681","u":43000,"m":37,"e":null,"n":"Contrafrente, parquet","y":-31.41341,"x":-64.19311},
+{"i":"51037154","d":"Duarte Quirós 725","u":48000,"m":39,"e":null,"n":"Primer piso, lavadero","y":-31.41671,"x":-64.19512},
+{"i":"60238030","d":"Av. Emilio Olmos 20","u":45000,"m":35,"e":85,"n":"Unos 60 años, muchas unidades en venta","y":-31.41391,"x":-64.18289},
+{"i":"60852625","d":"Av. Emilio Olmos 237","u":44999,"m":35,"e":125,"n":"Monoambiente en Olmos y Alvear, parece ser este edificio","y":-31.41451,"x":-64.1798,"t":"Avenida Ingeniero"},
+{"i":"59235004","d":"Entre Ríos 617","u":44000,"m":56,"e":60,"n":"Planta baja con patio, alquilado hasta dic. 2026","y":-31.42058,"x":-64.17671},
+{"i":"47661715","d":"Pasaje España 1356","u":55000,"m":46,"e":50,"n":"Edificio de 3 pisos, alquilado","y":-31.43163,"x":-64.19004},
+{"i":"58171798","d":"Pasaje España 1439","u":39900,"m":25,"e":83,"n":"Monoambiente desocupado, escritura","y":-31.43253,"x":-64.19017},
+{"i":"60805746","d":"Av. Estrada 134","u":57000,"m":35,"e":80,"n":"Sin ascensor, escritura","y":-31.42807,"x":-64.18702},
+{"i":"59674557","d":"Av. General Paz 186","u":40000,"m":40,"e":84,"n":"Alquilado, escritura","y":-31.41321,"x":-64.18575,"t":"Galería London"},
+{"i":"60112721","d":"Av. General Paz 81","u":41500,"m":31,"e":40,"n":"Contrafrente, escritura","y":-31.41426,"x":-64.18654},
+{"i":"48407158","d":"Humberto Primo 118","u":27000,"m":35,"e":null,"n":"El más barato que encontré","y":-31.40964,"x":-64.18302},
+{"i":"60462730","d":"Bv. Illia 430","u":64900,"m":40,"e":130,"n":"Contrafrente","y":-31.42258,"x":-64.18052},
+{"i":"59972150","d":"Bv. Illia 620","u":63000,"m":41,"e":93,"n":"El aviso menciona encargado, 14 pisos","y":-31.42325,"x":-64.17763},
+{"i":"60855277","d":"Independencia 369","u":55000,"m":35,"e":126,"n":"Alquilado hasta jun. 2028","y":-31.4203,"x":-64.18539},
+{"i":"60759566","d":"Ituzaingó 450","u":59000,"m":35,"e":90,"n":"Amoblado, alquiler temporario","y":-31.42213,"x":-64.18377},
+{"i":"60760771","d":"Ituzaingó 528","u":64500,"m":38,"e":null,"n":"Alquilado","y":-31.42314,"x":-64.18461},
+{"i":"58292182","d":"La Rioja 17","u":40000,"m":45,"e":51,"n":"Escritura","y":-31.41142,"x":-64.18238},
+{"i":"51092856","d":"La Rioja 228","u":45000,"m":45,"e":null,"n":"Piso 11 con vista","y":-31.41052,"x":-64.18505},
+{"i":"59612737","d":"Laprida 154","u":61000,"m":40,"e":130,"n":"Alquilado hasta may. 2027","y":-31.424,"x":-64.1896},
+{"i":"59467780","d":"Lavalleja 795","u":54500,"m":61,"e":null,"n":"2 dormitorios, balcón","y":-31.40576,"x":-64.18794},
+{"i":"60063935","d":"Lima 135","u":47900,"m":33,"e":63,"n":"Ya reciclado, alquilado hasta dic. 2027","y":-31.41301,"x":-64.18075},
+{"i":"60295247","d":"Lima 252","u":45000,"m":45,"e":null,"n":"Sin ascensor, balcón, escritura","y":-31.41363,"x":-64.17921},
+{"i":"47583109","d":"Lima 494","u":43000,"m":75,"e":null,"n":"2 dormitorios, alquilado hasta dic. 2027","y":-31.41457,"x":-64.17613},
+{"i":"60861365","d":"Av. M. T. de Alvear 1298","u":54000,"m":75,"e":95,"n":"Dúplex con cochera, complejo de 10 unidades","y":-31.42833,"x":-64.19543},
+{"i":"60251842","d":"Av. Maipú 174","u":51500,"m":36,"e":72,"n":"1 dormitorio, piso 7, ascensor, 18 años","y":-31.41535,"x":-64.17905},
+{"i":"60150365","d":"Av. Maipú 431","u":29900,"m":30,"e":80,"n":"Sin gas natural, escritura","y":-31.41221,"x":-64.17817},
+{"i":"60226807","d":"Montevideo 990","u":35000,"m":33,"e":46,"n":"El aviso se dio de baja en diciembre","y":-31.41816,"x":-64.19946},
+{"i":"60508197","d":"Obispo Salguero 582","u":62000,"m":50,"e":115,"n":"Alquilado","y":-31.4246,"x":-64.18186},
+{"i":"58267632","d":"Obispo Trejo 1147","u":65000,"m":38,"e":89,"n":"Planta baja","y":-31.42881,"x":-64.19074},
+{"i":"60857683","d":"Obispo Trejo 437","u":63000,"m":30,"e":110,"n":"Quinto piso, parquet","y":-31.42109,"x":-64.18733},
+{"i":"60818821","d":"Obispo Trejo 609","u":81500,"m":41,"e":160,"n":"1 dormitorio ya restaurado, 35 años","y":-31.42297,"x":-64.18835},
+{"i":"60091764","d":"Obispo Trejo 741","u":61000,"m":32,"e":55,"n":"Ya remodelado, primer piso por escalera","y":-31.42449,"x":-64.18894},
+{"i":"60958386","d":"Obispo Trejo 843","u":98000,"m":65,"e":120,"n":"1 dormitorio, piso 9, dos balcones, apto crédito","y":-31.42572,"x":-64.18948},
+{"i":"59987334","d":"Pasaje Observatorio 465","u":42000,"m":40,"e":65,"n":"Planta baja con patio, edificio de 3 pisos","y":-31.4185,"x":-64.19742},
+{"i":"58041463","d":"Oncativo 140","u":43000,"m":90,"e":60,"n":"2 dormitorios, interno, sin gas natural","y":-31.40972,"x":-64.17924},
+{"i":"59676769","d":"Paraguay 35","u":37500,"m":48,"e":56,"n":"Sin ascensor, alquilado","y":-31.41159,"x":-64.2003},
+{"i":"60993750","d":"Paraná 184","u":55000,"m":40,"e":87,"n":"Patio propio, dos ascensores","y":-31.41996,"x":-64.17845},
+{"i":"60179851","d":"Paraná 207","u":48000,"m":50,"e":70,"n":"Balcón, alquilado","y":-31.42037,"x":-64.17834},
+{"i":"60700384","d":"Paraná 512","u":64000,"m":33,"e":100,"n":"Piso 12","y":-31.4242,"x":-64.1802},
+{"i":"59876891","d":"Paraná 555","u":59000,"m":31,"e":100,"n":"Edificio de 3 pisos, parquet, escritura","y":-31.42468,"x":-64.18011},
+{"i":"60157816","d":"Peredo 157","u":64000,"m":45,"e":null,"n":"Contrafrente, escritura","y":-31.42804,"x":-64.19151},
+{"i":"60570871","d":"Av. Pueyrredón 535","u":62000,"m":42,"e":170,"n":"8 años, escritura en trámite","y":-31.42522,"x":-64.19622},
+{"i":"60581580","d":"Richardson 68","u":60000,"m":48,"e":null,"n":"Balcón, escritura","y":-31.43236,"x":-64.19173},
+{"i":"58845254","d":"Rivera Indarte 731","u":30000,"m":33,"e":70,"n":"","y":-31.40711,"x":-64.18204},
+{"i":"60575404","d":"Rondeau 40","u":49000,"m":30,"e":72,"n":"Escritura, buen estado","y":-31.42237,"x":-64.18614},
+{"i":"60030970","d":"Rosario de Santa Fe 350","u":43000,"m":50,"e":75,"n":"Apto crédito, dos balcones","y":-31.41747,"x":-64.17942},
+{"i":"56912875","d":"Rosario de Santa Fe 471","u":48000,"m":48,"e":120,"n":"Unos 45 años, balcón","y":-31.41765,"x":-64.17782},
+{"i":"59965255","d":"Bv. San Juan 800","u":52000,"m":45,"e":130,"n":"Listo para escriturar","y":-31.41787,"x":-64.19657},
+{"i":"61019632","d":"San Lorenzo 567","u":65000,"m":37,"e":65,"n":"32 años, terraza, escritura","y":-31.4254,"x":-64.17954},
+{"i":"59669895","d":"San Martín 767","u":47000,"m":45,"e":70,"n":"Dos unidades en venta, apto crédito","y":-31.40718,"x":-64.18047},
+{"i":"59855157","d":"San Martín 799","u":36000,"m":38,"e":null,"n":"Balcón","y":-31.407,"x":-64.18031},
+{"i":"60299213","d":"Santa Rosa 134","u":48000,"m":40,"e":65,"n":"Unos 40 años, dos ascensores, alquilado","y":-31.412,"x":-64.18433},
+{"i":"60862814","d":"Santa Rosa 490","u":37000,"m":40,"e":110,"n":"Varias unidades, de USD 37.000 a 55.000","y":-31.41052,"x":-64.1892},
+{"i":"50834336","d":"Santa Rosa 866","u":44000,"m":42,"e":null,"n":"Frente, alquilado hasta ene. 2027","y":-31.40904,"x":-64.19425},
+{"i":"58820167","d":"Santiago del Estero 42","u":38000,"m":35,"e":50,"n":"Balcón","y":-31.41747,"x":-64.17705},
+{"i":"58739560","d":"Av. Sarmiento 334","u":29800,"m":35,"e":null,"n":"Sin final de obra, se vende con boleto","y":-31.41156,"x":-64.17726},
+{"i":"57904377","d":"Av. Sarmiento 433","u":35000,"m":52,"e":129,"n":"Dos balcones","y":-31.41172,"x":-64.17587},
+{"i":"55659546","d":"Simón Bolívar 367","u":63000,"m":33,"e":59,"n":"Apto profesional","y":-31.41832,"x":-64.19221},
+{"i":"60854649","d":"Sucre 154","u":45000,"m":45,"e":null,"n":"El aviso dice que requiere reciclado","y":-31.41269,"x":-64.1886},
+{"i":"60224851","d":"Sucre 281","u":49500,"m":40,"e":112,"n":"Balcón, posesión inmediata","y":-31.41121,"x":-64.18821},
+{"i":"59854027","d":"Sucre 46","u":46000,"m":30,"e":null,"n":"Contrafrente, ascensor","y":-31.41395,"x":-64.18934},
+{"i":"58613219","d":"T. Cáceres de Allende 469","u":62000,"m":null,"e":47,"n":"Contrafrente","y":-31.42438,"x":-64.17708},
+{"i":"60250419","d":"Tucumán 156","u":46500,"m":40,"e":null,"n":"Balcón, alquilado hasta feb. 2027","y":-31.41314,"x":-64.18733},
+{"i":"60646884","d":"Tucumán 38","u":47000,"m":38,"e":70,"n":"Ya reciclado, alquilado hasta ene. 2027","y":-31.41426,"x":-64.18798},
+{"i":"60133476","d":"Tucumán 54","u":46000,"m":51,"e":90,"n":"Con patio","y":-31.41426,"x":-64.18779}];
+const A=[
+{"b":"58880939","i":"58880939","u":37000,"m":32,"e":75,"n":"Monoambiente interno, 40 años, apto crédito","s":1,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-monoambiente-usd-$37.000-58880939.html"},
+{"b":"60852625","i":"60852625","u":44999,"m":35,"e":125,"n":"Monoambiente en Olmos y Alvear, parece ser este edificio","s":1,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-monoambiente-en-venta-cerca-de-la-legislatura-con-60852625.html"},
+{"b":"60852625","i":"60852028","u":49000,"m":34,"e":120,"n":"Monoambiente, listo para escriturar, 10 años","s":1,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-monoambiente-60852028.html"},
+{"b":"60251842","i":"60251842","u":51500,"m":36,"e":72,"n":"1 dormitorio, piso 7, ascensor, 18 años","s":2,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-departamento-1-dormitorio-dueno-60251842.html"},
+{"b":"60950073","i":"60950073","u":70000,"m":50,"e":105,"n":"1 dormitorio, alquilado con contrato de 24 meses","s":1,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-departamento-1-dormitorio-en-alvear-53-centro-60950073.html"},
+{"b":"60818821","i":"60818821","u":81500,"m":41,"e":160,"n":"1 dormitorio ya restaurado, 35 años","s":2,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-inmejorable-ubicacion-obispo-trejo-609-nueva-60818821.html"},
+{"b":"60774523","i":"60774523","u":95000,"m":50,"e":180,"n":"1 dormitorio al frente, 15 años, apto crédito","s":2,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-venta-depto-1-dormitorio-60774523.html"},
+{"b":"60958386","i":"60958386","u":98000,"m":65,"e":120,"n":"1 dormitorio, piso 9, dos balcones, apto crédito","s":2,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-oportunidad-de-inversion-60958386.html"},
+{"b":"61019632","i":"57843888","u":130000,"m":65,"e":97,"n":"2 dormitorios, piso 13, apto crédito","s":2,"l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclappa-depto-2-dorm.-nva-cba.-piso-13-frente-con-balcon-57843888.html"}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>n.toLocaleString('es-AR'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const KEY='flipping-v1',by=Object.fromEntries(B.map(b=>[b.i,b]));let S={},sel=null,tab='';try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+const say=t=>{$('al').textContent=t;$('al').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('al').hidden=true,4500)};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{say('El navegador no deja guardar. Salí del modo privado.')}};
+const dn=i=>!!(S[i]||{}).e,ad=b=>encodeURIComponent(b.d.replace(/^T\./,'Tránsito').replace('M. T.','Marcelo T.')+', Córdoba, Argentina');
+const facts=b=>'USD '+nf(b.u)+(b.m?' · '+b.m+' m²':'')+(b.e?' · expensas $'+nf(b.e*1000):'');
+const map=L.map('map',{zoomControl:false}).fitBounds(B.map(b=>[b.y,b.x]),{paddingTopLeft:[20,80],paddingBottomRight:[20,30]});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const ic=b=>L.divIcon({className:'',html:`<div class="p ${dn(b.i)?'ok':''} ${A.some(a=>a.b===b.i)?'v':''} ${b.i===sel?'sel':''}"></div>`,iconSize:[26,26],iconAnchor:[13,31]});
+const K={};for(const b of B)K[b.i]=L.marker([b.y,b.x],{icon:ic(b),title:b.d,alt:b.d}).addTo(map).on('click',()=>open(b.i));
+const pin=i=>{K[i].setIcon(ic(by[i]));K[i].setZIndexOffset(i===sel?1000:0)};
+map.on('click',()=>close());
+const adh=(a,t)=>`<div class="ad"><b>USD ${nf(a.u)}</b>${t?`<div>${esc(by[a.b].d)}</div>`:''}<p class="sm">${esc(a.n)}${a.m?' · '+a.m+' m²':''}${a.e?' · expensas $'+nf(a.e*1000):''}</p><span class="tag">Publica un particular</span><div class="ac"><a class="f" href="${esc(a.l)}" target="_blank" rel="noopener">Ver aviso</a>${t?`<button data-go="${a.b}">Ver en el mapa</button>`:''}</div></div>`;
+const info=()=>{const b=by[sel],s=S[sel]||{},v=A.filter(a=>a.b===sel);
+ $('inf').innerHTML=`<h2>${esc(b.t||b.d)}</h2><p>${b.t?esc(b.d)+' · ':''}Córdoba</p><p class="sm">Depto publicado: ${esc(facts(b))}<br>${esc(b.n)}</p><div class="ac"><a class="f" href="https://www.google.com/maps/dir/?api=1&destination=${ad(b)}" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.google.com/maps/search/?api=1&query=${ad(b)}" target="_blank" rel="noopener">Abrir en Google Maps</a><button id="en" class="${s.e?'g':''}">${s.e?'✓ Entregado':'Marcar entregado'}</button><a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${b.y},${b.x}" target="_blank" rel="noopener">Más fotos</a></div><input id="nt" placeholder="Nota: horario, nombre del portero" aria-label="Nota" value="${esc(s.n||'')}">${v.length?'<p style="margin-top:16px;font-weight:600">En venta por dueño</p>'+v.map(a=>adh(a)).join(''):''}`};
+const open=i=>{const o=sel;sel=i;if(o)pin(o);pin(i);view('map');const b=by[i];$('sv').src=`https://maps.google.com/maps?layer=c&cbll=${b.y},${b.x}&cbp=11,0,0,0,0&output=svembed`;info();$('sh').hidden=false;$('sh').scrollTop=0;$('loc').hidden=true;
+ const z=Math.max(map.getZoom(),17),pt=map.project([b.y,b.x],z);pt.y+=innerWidth>800?0:map.getSize().y*.27;map.setView(map.unproject(pt,z),z)};
+const close=()=>{if(!sel)return;const o=sel;sel=null;pin(o);$('sh').hidden=true;$('sv').removeAttribute('src');$('loc').hidden=false};
+const view=v=>{for(const i of['li','me'])$(i).hidden=i!==v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(v==='li')rows();if(v==='map')map.invalidateSize()};
+const rows=()=>{const l=B.filter(b=>!tab||(tab==='e')===dn(b.i));$('cnt').textContent=B.filter(b=>dn(b.i)).length+' de '+B.length+' entregados';$('rows').innerHTML=l.map(b=>`<div class="r ${dn(b.i)?'on':''}" data-i="${b.i}"><button class="ck" aria-pressed="${dn(b.i)}" aria-label="Entregado en ${esc(b.d)}"><i>✓</i></button><button class="nm"><span>${esc(b.d)}</span><small>${esc((S[b.i]||{}).n||b.t||b.n)}</small></button><span>USD ${nf(b.u)}</span></div>`).join('')||'<p class="sm">Todavía no hay edificios acá.</p>'};
+const tog=i=>{S[i]={...S[i],e:!dn(i)};keep();pin(i)};
+$('cl').onclick=close;$('inf').addEventListener('click',e=>{if(e.target.id==='en'){S[sel]={...S[sel],n:$('nt').value.trim()};tog(sel);info()}});
+$('inf').addEventListener('input',e=>{if(e.target.id==='nt'){S[sel]={...S[sel],n:e.target.value};keep()}});
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.parentNode.dataset.i;if(b.className==='ck'){tog(i);rows();if(i===sel)info()}else open(i)});
+document.querySelector('.tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tb button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()});
+$('ads').innerHTML=A.map(a=>adh(a,1)).join('');$('ads').addEventListener('click',e=>{const g=e.target.dataset.go;if(g)open(g)});
+$('q').addEventListener('input',()=>{const q=norm($('q').value.trim()),l=q?B.filter(b=>norm(b.d+' '+(b.t||'')).includes(q)).slice(0,5):[];$('sug').hidden=!q;$('sug').innerHTML=l.map(b=>`<button data-i="${b.i}">${esc(b.d)}</button>`).join('')||'<button disabled>No está en la lista</button>'});
+$('sug').addEventListener('click',e=>{const i=e.target.dataset.i;if(i){$('q').value='';$('sug').hidden=true;$('q').blur();open(i)}});
+let me=null;$('loc').onclick=()=>map.locate({setView:true,maxZoom:17,enableHighAccuracy:true});
+map.on('locationfound',e=>{me?me.setLatLng(e.latlng):me=L.marker(e.latlng,{icon:L.divIcon({className:'',html:'<div class="yo"></div>',iconSize:[18,18]}),interactive:false}).addTo(map)});map.on('locationerror',()=>say('No pude ver tu ubicación. Activá el permiso en el navegador.'));
+}</script></body></html>
