@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Flipping Córdoba</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f3b3a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flipping"><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png"><meta name="theme-color" content="#0f3b3a">
 <link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--ink:#15211f;--dim:#5b6966;--line:#e2e7e5;--bg:#f4f6f5;--pri:#0f4a47;--op:#d9480f;--ow:#1d5fbf;--ok:#7d8b87;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--nav:64px}
@@ -172,8 +172,11 @@ const D=[
 {"b":"60988625","u":45000,"m":42,"w":"A una cuadra, los reciclados de 30 m² piden USD 46.500. Este tiene 42 m² cubiertos y 58 m² totales. No dice en qué estado está.","l":"https://www.zonaprop.com.ar/propiedades/clasificado/veclapin--60988625.html"}];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=n=>Math.round(n).toLocaleString('es-AR'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),qa=(s,f)=>document.querySelectorAll(s).forEach(f);
 const KEY='flipping-v1',by=Object.fromEntries(B.map(b=>[b.i,b]));let S={},sel=null,tab='',fl='';try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+// La app del inicio del iPhone guarda aparte de Safari: los entregados viajan en la direccion para no perderlos.
+if(!Object.keys(S).length&&location.hash.startsWith('#e='))for(const i of location.hash.slice(3).split('.'))if(by[i])S[i]={e:true};
+const pass=()=>{try{const l=Object.keys(S).filter(i=>S[i].e);history.replaceState(null,'',l.length?'#e='+l.join('.'):location.pathname+location.search)}catch{}};pass();
 const say=t=>{$('al').textContent=t;$('al').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('al').hidden=true,5000)};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{say('El navegador no deja guardar. Salí del modo privado.')}};
+const keep=()=>{pass();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{say('El navegador no deja guardar. Salí del modo privado.')}};
 const dn=i=>!!(S[i]||{}).e,ad=b=>encodeURIComponent(b.d.replace(/^T\./,'Tránsito').replace('M. T.','Marcelo T.')+', Córdoba, Argentina'),isO=i=>O.some(o=>o.b===i)||D.some(o=>o.b===i),isW=i=>A.some(a=>a.b===i);
 for(const o of O){o.p=o.u/o.m;for(const c of o.c)c.p=c.u/c.m;o.ref=Math.min(Math.min(...o.c.map(c=>c.p))*o.m,Math.max(...o.c.map(c=>c.u)));o.ref=Math.round(o.ref/100)*100;o.cau=Math.round(o.ref*.8/100)*100;o.g=1-o.u/o.ref}O.sort((a,b)=>(b.r||0)-(a.r||0)||(b.cau-b.u)-(a.cau-a.u));
 // mapa
